@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ooty Next Travels — Your Next Great Escape</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 0 3rem;
+      background: linear-gradient(135deg, rgba(20,60,35,0.88) 0%, rgba(45,122,79,0.75) 60%, rgba(168,230,191,0.4) 100%),
+                  url('index4k.jpg') center/cover fixed;
+    }
+    .hero-content { max-width: 820px; position:relative; z-index:2; animation: fadeInUp 1s 0.2s both; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(255,255,255,0.15); backdrop-filter:blur(8px);
+      color: #c8f0d8; font-size:0.78rem; letter-spacing:3px; text-transform:uppercase;
+      padding: 8px 20px; border-radius:30px; margin-bottom:1.8rem;
+      border: 1px solid rgba(200,240,216,0.3);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      color: #fff;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    .hero h1 em { font-style:italic; color: var(--gold-light); }
+    .hero p { font-size:1.2rem; color:rgba(255,255,255,0.85); max-width:600px; margin-bottom:2.5rem; font-weight:300; }
+    .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; }
+    .hero-scroll {
+      position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:rgba(255,255,255,0.6); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.5); }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--primary);
+      padding: 2.5rem 3rem;
+    }
+    .stats-row {
+      max-width:1300px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(4,1fr);
+
+      text-align:center; gap:0;
+    }
+    .stat-item { padding: 0.5rem 1rem; border-right: 1px solid rgba(255,255,255,0.2); }
+    .stat-item:last-child { border-right:none; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:800; color:#fff; }
+    .stat-lbl { font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-top:4px; }
+
+    /* ── PLACES / ATTRACTIONS ── */
+    .attractions { padding: 7rem 3rem; background: var(--bg-section); }
+    .attract-grid {
+      max-width:1400px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
+    }
+    .attract-card {
+      background: var(--bg-card); border-radius:20px; overflow:hidden;
+      box-shadow:0 4px 24px var(--shadow); transition: transform 0.35s, box-shadow 0.35s;
+    }
+    .attract-card:hover { transform:translateY(-10px); box-shadow:0 20px 50px var(--shadow-lg); }
+    .attract-img-wrap { position:relative; height:220px; overflow:hidden; }
+    .attract-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .attract-card:hover .attract-img-wrap img { transform:scale(1.08); }
+    .attract-tag {
+      position:absolute; top:14px; left:14px;
+      background: var(--primary); color:#fff;
+      font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase;
+      padding: 4px 12px; border-radius:20px; font-weight:600;
+    }
+    .attract-body { padding:1.8rem; }
+    .attract-body h3 { font-size:1.3rem; margin-bottom:0.8rem; color:var(--primary-dark); }
+    .attract-body p { font-size:0.92rem; color:var(--text-muted); margin-bottom:1rem; }
+    .attract-specialties { display:flex; flex-wrap:wrap; gap:6px; margin-top:1rem; }
+    .specialty-tag {
+      font-size:0.72rem; padding:4px 10px; border-radius:20px;
+      background:var(--accent2); color:var(--primary-dark); font-weight:500;
+    }
+    .attract-rating { display:flex; align-items:center; gap:4px; font-size:0.85rem; color:var(--gold); font-weight:600; }
+
+    /* ── PACKAGES / PRICING ── */
+    .pricing-section { padding: 7rem 3rem; background: var(--bg-main); }
+    .pricing-grid {
+      max-width:1300px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
+    }
+    .price-card {
+      background: var(--bg-card); border-radius:24px; padding:2.5rem 2rem;
+      box-shadow:0 4px 24px var(--shadow); position:relative; transition: transform 0.35s;
+      border: 2px solid transparent;
+    }
+    .price-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(165deg, #e8f5ed 0%, #fff 100%);
+      transform: scale(1.04);
+    }
+    .price-card:hover { transform: translateY(-8px); }
+    .price-card.featured:hover { transform: scale(1.04) translateY(-8px); }
+    .popular-badge {
+      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+      background: var(--gold); color:#fff; font-size:0.72rem; letter-spacing:2px;
+      text-transform:uppercase; padding:5px 18px; border-radius:20px; font-weight:700;
+      white-space:nowrap;
+    }
+    .price-pkg { font-size:0.75rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--primary); font-weight:700; margin-bottom:0.8rem; }
+    .price-name { font-size:1.5rem; margin-bottom:1.5rem; }
+    .price-amount { display:flex; align-items:baseline; gap:4px; margin-bottom:0.4rem; }
+    .price-amount .currency { font-size:1.2rem; color:var(--primary); font-weight:600; }
+    .price-amount .amount { font-family:'Playfair Display',serif; font-size:3.2rem; font-weight:800; color:var(--primary-dark); }
+    .price-amount .per { font-size:0.85rem; color:var(--text-muted); }
+    .price-note { font-size:0.8rem; color:var(--text-muted); margin-bottom:2rem; }
+    .price-features { list-style:none; margin:1.5rem 0 2rem; }
+    .price-features li {
+      display:flex; align-items:flex-start; gap:10px;
+      padding:9px 0; border-bottom:1px solid var(--bg-alt);
+      font-size:0.9rem; color:var(--text-body);
+    }
+    .price-features li:last-child { border-bottom:none; }
+    .price-features .check { color:var(--primary); font-size:1rem; flex-shrink:0; }
+    .price-features .cross { color:#ccc; font-size:1rem; flex-shrink:0; }
+    .price-cta { width:100%; padding:14px; border-radius:50px; font-size:1rem; font-weight:600; cursor:pointer; transition:all 0.3s; border:2px solid var(--primary); }
+    .price-cta.outline { background:transparent; color:var(--primary); }
+    .price-cta.outline:hover { background:var(--primary); color:#fff; }
+    .price-cta.solid { background:var(--primary); color:#fff; }
+    .price-cta.solid:hover { background:var(--primary-dark); }
+
+    /* ── CAR FLEET ── */
+    .fleet-section { padding:7rem 3rem; background:var(--bg-alt); }
+    .fleet-grid { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .fleet-card {
+      background: var(--bg-card); border-radius:20px; overflow:hidden;
+      box-shadow:0 4px 22px var(--shadow); transition:transform 0.35s, box-shadow 0.35s;
+    }
+    .fleet-card:hover { transform:translateY(-8px); box-shadow:0 16px 40px var(--shadow-lg); }
+    .fleet-img { width:100%; height:210px; object-fit:cover; }
+    .fleet-body { padding:1.6rem; }
+    .fleet-badge {
+      display:inline-block; font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase;
+      background:var(--accent2); color:var(--primary-dark); padding:3px 10px; border-radius:12px;
+      font-weight:600; margin-bottom:0.8rem;
+    }
+    .fleet-body h3 { font-size:1.2rem; margin-bottom:0.6rem; }
+    .fleet-body p { font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem; }
+    .fleet-specs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:1.2rem; }
+    .fleet-spec {
+      font-size:0.72rem; padding:4px 10px; border-radius:12px;
+      background:var(--bg-section); color:var(--text-body); border:1px solid var(--border);
+    }
+    .fleet-price { font-size:0.9rem; color:var(--primary); font-weight:700; }
+
+    /* ── FEATURES ── */
+    .features-section { padding:7rem 3rem; background:var(--bg-section); }
+    .features-grid { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .feature-card {
+      background:var(--bg-card); border-radius:20px; padding:2.5rem 2rem;
+      box-shadow:0 4px 18px var(--shadow); text-align:center; transition: transform 0.35s;
+      border-top: 4px solid var(--primary);
+    }
+    .feature-card:hover { transform:translateY(-8px); }
+    .feature-icon { font-size:2.8rem; margin-bottom:1.2rem; }
+    .feature-card h3 { font-size:1.25rem; margin-bottom:0.8rem; }
+    .feature-card p { font-size:0.92rem; color:var(--text-muted); }
+
+    /* ── CONTACT ── */
+    .contact-section { padding:7rem 3rem; background:var(--bg-main); }
+    .contact-wrap { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .contact-info-side h2 { font-size:2.4rem; margin-bottom:1.2rem; }
+    .contact-info-side p { color:var(--text-muted); margin-bottom:2rem; line-height:1.9; }
+    .info-item { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--border); font-size:0.95rem; }
+    .info-icon { width:40px; height:40px; border-radius:50%; background:var(--bg-alt); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .contact-form { background:var(--bg-card); border-radius:24px; padding:2.5rem; box-shadow:0 8px 32px var(--shadow); }
+    .form-group { margin-bottom:1.5rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-label { display:block; font-size:0.85rem; font-weight:600; color:var(--text-dark); margin-bottom:6px; letter-spacing:0.5px; }
+    .form-input, .form-textarea, .form-select {
+      width:100%; padding:12px 16px; border-radius:12px;
+      border:1.5px solid var(--border); background:var(--bg-section);
+      color:var(--text-dark); font-family:'DM Sans',sans-serif; font-size:0.95rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(45,122,79,0.12);
+    }
+    .form-textarea { height:120px; resize:vertical; }
+    .submit-btn {
+      width:100%; padding:14px; background:var(--primary); color:#fff;
+      border:none; border-radius:50px; font-size:1rem; font-weight:600;
+      cursor:pointer; transition:all 0.3s; font-family:'DM Sans',sans-serif;
+    }
+    .submit-btn:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 10px 28px var(--shadow-lg); }
+
+    @media(max-width:1024px){
+      .attract-grid, .pricing-grid, .fleet-grid, .features-grid { grid-template-columns:repeat(2,1fr); }
+      .price-card.featured { transform:scale(1); }
+      .contact-wrap { grid-template-columns:1fr; gap:3rem; }
+      .stats-row { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:768px){
+      .hero { padding: 0 1.5rem; }
+      .attract-grid, .pricing-grid, .fleet-grid, .features-grid { grid-template-columns:1fr; }
+      .attractions, .pricing-section, .fleet-section, .features-section, .contact-section { padding:5rem 1.5rem; }
+      .form-row { grid-template-columns:1fr; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div>
+        <div class="logo-text">Ooty Next Travels</div>
+        <div class="logo-tagline">Your Next Great Escape</div>
+      </div>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li class="nav-dropdown">
+        <a href="blog.html" class="nav-dropdown-toggle ">
+          Blog
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chevron-icon"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="blog.html#editors-pick" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Editor's Pick
+          </a></li>
+          <li><a href="blog.html#top10" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+            Top 10 Places in Ooty
+          </a></li>
+          <li><a href="blog.html#toy-train" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg>
+            Nilgiri Toy Train
+          </a></li>
+          <li><a href="blog.html#best-time" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Best Time to Visit
+          </a></li>
+          <li><a href="blog.html#travel-guide" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            First-Time Visitor Guide
+          </a></li>
+          <li><a href="blog.html#hidden-places" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            Hidden Places
+          </a></li>
+          <li><a href="blog.html#weekend-getaway" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg>
+            Weekend Getaway
+          </a></li>
+          <li><a href="blog.html#more-blogs" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+            More Articles
+          </a></li>
+        </ul>
+      </li>
+        <li><a href="booking.html" class="cta-nav">Book Now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-content">
+
+    <h1 class="playfair">Discover the<br><em>Magic of Ooty</em><br>with Expert Guides</h1>
+    <p>Bespoke Nilgiri journeys crafted by locals who know every misty trail, hidden viewpoint and secret tea estate.</p>
+    <div class="hero-ctas">
+      <a href="booking.html" class="btn btn-primary">Plan My Trip <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="attractions.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.6);color:#fff;">Explore Ooty</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-dot"></div>Scroll</div>
+</section>
+
+<!-- ═══ STATS STRIP ═══ -->
+<div class="stats-strip">
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num">8+</div><div class="stat-lbl">Years Experience</div></div>
+    <div class="stat-item"><div class="stat-num">5000+</div><div class="stat-lbl">Happy Travelers</div></div>
+    <div class="stat-item"><div class="stat-num">50+</div><div class="stat-lbl">Curated Routes</div></div>
+    <div class="stat-item"><div class="stat-num">4.9</div><div class="stat-lbl">Avg Rating</div></div>
+  </div>
+</div>
+
+<!-- ═══ TOP ATTRACTIONS ═══ -->
+<section class="attractions" id="attractions">
+  <div class="section-header">
+    <div class="section-badge">Explore The Queen</div>
+    <h2 class="section-title playfair">Ooty's Crown Jewels</h2>
+    <p class="section-desc">Discover the most enchanting destinations that make Ooty the perfect hill station getaway</p>
+  </div>
+  <div class="attract-grid">
+
+    <div class="attract-card">
+      <div class="attract-img-wrap">
+        <img src="ooty2.jpg" alt="Ooty Lake">
+        <span class="attract-tag">⭐ Must Visit</span>
+      </div>
+      <div class="attract-body">
+        <div class="attract-rating">★★★★★ <span style="color:var(--text-muted);font-weight:400">&nbsp;4.8 / 5</span></div>
+        <h3>Ooty Lake</h3>
+        <p>A stunning artificial lake set among eucalyptus-covered hills. Enjoy paddleboating, leisurely walks along the 2.5km shoreline, and breathtaking sunset views.</p>
+        <div class="attract-specialties">
+          <span class="specialty-tag">Boating</span>
+          <span class="specialty-tag">Photography</span>
+          <span class="specialty-tag">Sunset Views</span>
+          <span class="specialty-tag">Picnic Spot</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="attract-card">
+      <div class="attract-img-wrap">
+        <img src="ooty1.jpg" alt="Botanical Gardens">
+        <span class="attract-tag"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Heritage Site</span>
+      </div>
+      <div class="attract-body">
+        <div class="attract-rating">★★★★★ <span style="color:var(--text-muted);font-weight:400">&nbsp;4.7 / 5</span></div>
+        <h3>Government Botanical Gardens</h3>
+        <p>Spread across 55 acres, this 160-year-old garden houses over 650 species of plants, including a 20 million-year-old fossilized tree trunk.</p>
+        <div class="attract-specialties">
+          <span class="specialty-tag">650+ Plant Species</span>
+          <span class="specialty-tag">Fossil Tree</span>
+          <span class="specialty-tag">Flower Show</span>
+          <span class="specialty-tag">Heritage</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="attract-card">
+      <div class="attract-img-wrap">
+        <img src="ooty4.png" alt="Doddabetta Peak">
+        <span class="attract-tag"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg> Highest Peak</span>
+      </div>
+      <div class="attract-body">
+        <div class="attract-rating">★★★★★ <span style="color:var(--text-muted);font-weight:400">&nbsp;4.9 / 5</span></div>
+        <h3>Doddabetta Peak</h3>
+        <p>At 2,637m, this is the highest point in the Nilgiris. On clear days you can see all the way to the Coimbatore plains — a truly awe-inspiring panorama.</p>
+        <div class="attract-specialties">
+          <span class="specialty-tag">Highest Point</span>
+          <span class="specialty-tag">Panoramic Views</span>
+          <span class="specialty-tag">Trekking</span>
+          <span class="specialty-tag">Telescope House</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="attract-card">
+      <div class="attract-img-wrap">
+        <img src="tea.jpg" alt="Tea Estates">
+        <span class="attract-tag"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg> Iconic</span>
+      </div>
+      <div class="attract-body">
+        <div class="attract-rating">★★★★★ <span style="color:var(--text-muted);font-weight:400">&nbsp;5.0 / 5</span></div>
+        <h3>Nilgiri Tea Estates</h3>
+        <p>Rolling emerald hills blanketed in lush tea bushes — the source of world-famous Nilgiri tea. Tour the factory, learn plucking, and taste fresh brews straight from the estate.</p>
+        <div class="attract-specialties">
+          <span class="specialty-tag">Tea Tasting</span>
+          <span class="specialty-tag">Factory Tour</span>
+          <span class="specialty-tag">Scenic Walks</span>
+          <span class="specialty-tag">Photography</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="attract-card">
+      <div class="attract-img-wrap">
+        <img src="ooty3.jpg" alt="Nilgiri Mountain Railway">
+        <span class="attract-tag"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg> UNESCO Heritage</span>
+      </div>
+      <div class="attract-body">
+        <div class="attract-rating">★★★★★ <span style="color:var(--text-muted);font-weight:400">&nbsp;4.9 / 5</span></div>
+        <h3>Nilgiri Mountain Railway</h3>
+        <p>A UNESCO World Heritage toy train that winds through 208 curves, 16 tunnels, and 250 bridges on its scenic climb from Mettupalayam to Ooty.</p>
+        <div class="attract-specialties">
+          <span class="specialty-tag">UNESCO Listed</span>
+          <span class="specialty-tag">Toy Train</span>
+          <span class="specialty-tag">16 Tunnels</span>
+          <span class="specialty-tag">Scenic Ride</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="attract-card">
+      <div class="attract-img-wrap">
+        <img src="nili.jpg" alt="Nilgiri Mountains">
+        <span class="attract-tag"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg> Scenic</span>
+      </div>
+      <div class="attract-body">
+        <div class="attract-rating">★★★★★ <span style="color:var(--text-muted);font-weight:400">&nbsp;4.8 / 5</span></div>
+        <h3>Nilgiri Blue Mountains</h3>
+        <p>The name "Nilgiri" means Blue Mountains — a reference to the blue haze that settles over these ancient ranges. Explore its evergreen sholas and misty forests.</p>
+        <div class="attract-specialties">
+          <span class="specialty-tag">Trekking</span>
+          <span class="specialty-tag">Wildlife</span>
+          <span class="specialty-tag">Shola Forests</span>
+          <span class="specialty-tag">Birdwatching</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="attractions.html" class="btn btn-outline">View All Attractions <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </div>
+</section>
+
+<!-- ═══ CAR FLEET ═══ -->
+<section class="fleet-section" id="fleet">
+  <div class="section-header">
+    <div class="section-badge">Our Fleet</div>
+    <h2 class="section-title playfair">Travel in Style &amp; Comfort</h2>
+    <p class="section-desc">Meticulously maintained, climate-controlled vehicles with expert local drivers for every terrain</p>
+  </div>
+  <div class="fleet-grid">
+    <div class="fleet-card">
+      <img src="cars/car1.png" alt="Luxury SUV" class="fleet-img">
+      <div class="fleet-body">
+        <span class="fleet-badge">SUV • 6 Seater</span>
+        <h3 class="playfair">Luxury SUV — Toyota Innova Crysta</h3>
+        <p>Our flagship vehicle for hill terrain. Powerful, comfortable, and equipped with all amenities for the ultimate Ooty road experience.</p>
+
+        <div class="fleet-price">From ₹3,500 / day</div>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <img src="cars/car2.png" alt="Executive Sedan" class="fleet-img">
+      <div class="fleet-body">
+        <span class="fleet-badge">Sedan • 4 Seater</span>
+        <h3 class="playfair">Executive Sedan — Toyota Camry</h3>
+        <p>For couples and solo travelers who prefer refined elegance. Leather seats, noise-cancellation, and a smooth ride on mountain roads.</p>
+
+        <div class="fleet-price">From ₹2,800 / day</div>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <img src="cars/car6.png" alt="Mini Van" class="fleet-img">
+      <div class="fleet-body">
+        <span class="fleet-badge">Van • 12 Seater</span>
+        <h3 class="playfair">Group Minivan — Force Traveller</h3>
+        <p>Perfect for families and groups. Spacious, powerful, and ideal for navigating the winding Nilgiri ghats with extra luggage space.</p>
+
+        <div class="fleet-price">From ₹5,000 / day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="features-section">
+  <div class="section-header">
+    <div class="section-badge">Why Choose Us</div>
+    <h2 class="section-title playfair">Premium Experiences, Locally Crafted</h2>
+    <p class="section-desc">We redefine hill station tourism with unparalleled service and native knowledge</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+      <h3 class="playfair">Deep Local Knowledge</h3>
+      <p>Our team of Ooty natives knows every hidden trail, secret viewpoint, and local story that guidebooks miss.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
+      <h3 class="playfair">Exclusive Access</h3>
+      <p>Private tea estate visits, heritage bungalow stays, and off-the-beaten-path experiences unavailable to regular tourists.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg></div>
+      <h3 class="playfair">Luxury Comfort</h3>
+      <p>Premium vehicles, gourmet local cuisine, and carefully curated accommodations that blend luxury with authenticity.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3 class="playfair">Safety First</h3>
+      <p>All vehicles are GPS-tracked, fully insured, and maintained to the highest standards. Your safety is our priority.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></div>
+      <h3 class="playfair">Custom Itineraries</h3>
+      <p>No two journeys are the same. Every trip is tailored to your interests, pace, and travel style.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <h3 class="playfair">24/7 Support</h3>
+      <p>Our dedicated team is available around the clock to assist you before, during, and after your journey.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <div class="section-badge">Get In Touch</div>
+    <h2 class="section-title playfair">Plan Your Ooty Adventure</h2>
+    <p class="section-desc" style="margin-bottom:0">Tell us your dream — we'll make it happen</p>
+  </div>
+  <div class="contact-wrap" style="margin-top:4rem;">
+    <div class="contact-info-side">
+      <h2 class="playfair">We'd Love to Hear From You</h2>
+      <p>Whether you're planning a romantic weekend, family vacation, or corporate retreat in the Nilgiris — our local experts are ready to craft your perfect itinerary.</p>
+      <div class="info-item"><div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span>Charing Cross, Ooty, Tamil Nadu 643001</span></div>
+      <div class="info-item"><div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><span> +91 9159156030</span></div>
+      <div class="info-item"><div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="620a070e0e0d220d0d161b0c071a164c010d0f"><span class="__cf_email__" data-cfemail="0675736c676f3735343f46616b676f6a2865696b"><span class="__cf_email__" data-cfemail="186b6d727971292b2a21587f75797174367b7775">sujai1329@gmail.com</span></span></a></span></div>
+      <div class="info-item"><div class="info-icon">⏰</div><span>Mon – Sun: 7:00 AM – 9:00 PM</span></div>
+    </div>
+    <div class="contact-form">
+      <h3 class="playfair" style="margin-bottom:1.5rem;font-size:1.5rem;">Quick Enquiry</h3>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Your first name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Your last name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Package Interest</label>
+          <select class="form-select">
+            <option>Explorer – Day Trip</option>
+            <option>Nilgiri Classic – 3 Days</option>
+            <option>Luxury Escape – 5 Days</option>
+            <option>Custom Itinerary</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about your dream Ooty vacation..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Enquiry <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<!-- ═══ FOOTER ═══ -->
+<div class="footer-wave">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+    <path fill="#0e2d1c" d="M0,32 C240,64 480,0 720,28 C960,56 1200,8 1440,32 L1440,64 L0,64 Z"/>
+  </svg>
+</div>
+<footer>
+  <!-- Background mountain layers -->
+  <div class="ft-mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:220px">
+      <path fill="#092013" d="M0,180 L120,120 L240,160 L360,90 L480,140 L600,80 L720,130 L840,70 L960,120 L1080,60 L1200,110 L1320,50 L1440,100 L1440,220 L0,220 Z" opacity="0.6"/>
+      <path fill="#071810" d="M0,200 L160,150 L320,180 L480,130 L640,170 L800,120 L960,160 L1120,110 L1280,150 L1440,120 L1440,220 L0,220 Z" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- ── Brand ── -->
+      <div class="ft-brand">
+        <div class="ft-brand-name playfair">OotyNext Travels</div>
+        <div class="ft-gold-bar"></div>
+        <p>Bespoke journeys through the Nilgiris — creating unforgettable memories where mist meets mountain.</p>
+        <span class="ft-badge">Launching Soon Online</span>
+      </div>
+
+      <!-- ── Quick Links ── -->
+      <div class="ft-col ft-links">
+        <h5>Quick Links</h5>
+        <div class="ft-gold-bar"></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+
+      <!-- ── Contact ── -->
+      <div class="ft-col">
+        <h5>Contact Info</h5>
+        <div class="ft-gold-bar"></div>
+        <ul>
+          <li>
+            <a href="#">
+              <span class="ft-icon loc">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              Charing Cross, Ooty, Tamil Nadu
+            </a>
+          </li>
+          <li>
+            <a href="tel:+919159156030">
+              <span class="ft-icon tel">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              +91 9159156030
+            </a>
+          </li>
+          <li>
+            <a href="/cdn-cgi/l/email-protection#790a0c131810484a4b40391e14181015571a1614">
+              <span class="ft-icon eml">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <span class="__cf_email__" data-cfemail="5122243b30386062636811363c30383d7f323e3c">sujai1329@gmail.com</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <div class="footer-bottom">
+      <span>© 2026 OotyNext Travels. All rights reserved.</span>
+    </div>
+  </div><!-- /footer-inner -->
+</footer>
+
+
+<script>
+(function () {
+  var btn  = document.getElementById('hamburger');
+  var menu = document.getElementById('navMenu');
+
+  /* ── Hamburger toggle ── */
+  if (btn && menu) {
+    btn.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+  }
+
+  /* ── Close mobile menu when a regular nav link is clicked ── */
+  if (menu) {
+    menu.querySelectorAll('a:not(.nav-dropdown-toggle):not(.dropdown-item)').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth <= 768) {
+          menu.classList.remove('open');
+          if (btn) btn.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  }
+
+  /* ── Blog dropdown: click on mobile, hover on desktop ── */
+  var dropdown = document.querySelector('.nav-dropdown');
+  if (dropdown) {
+    var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          dropdown.classList.toggle('open');
+        }
+      });
+    }
+
+    /* Close dropdown when clicking outside */
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
+  }
+
+  /* ── Smooth scroll for blog dropdown anchor links ── */
+  document.querySelectorAll('.dropdown-item[href*="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = this.getAttribute('h</script>
+<script>
+(function () {
+  var btn  = document.getElementById('hamburger');
+  var menu = document.getElementById('navMenu');
+
+  /* Hamburger toggle */
+  if (btn && menu) {
+    btn.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+      document.body.classList.toggle('nav-open', isOpen);
+    });
+  }
+
+  /* Close mobile menu on regular link click */
+  if (menu) {
+    menu.querySelectorAll('a:not(.nav-dropdown-toggle):not(.dropdown-item)').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.remove('open');
+        if (btn) btn.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      });
+    });
+  }
+
+  /* Blog dropdown — hover on desktop, tap on mobile */
+  var dropdown = document.querySelector('.nav-dropdown');
+  if (dropdown) {
+    var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+    var hoverTimer;
+
+    /* Desktop hover */
+    if (window.matchMedia('(hover: hover)').matches) {
+      dropdown.addEventListener('mouseenter', function () {
+        clearTimeout(hoverTimer);
+        dropdown.classList.add('open');
+      });
+      dropdown.addEventListener('mouseleave', function () {
+        hoverTimer = setTimeout(function () { dropdown.classList.remove('open'); }, 180);
+      });
+    }
+
+    /* Click/tap toggle (works on all devices) */
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+    }
+
+    /* Close on outside click */
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+    });
+  }
+
+  /* Smooth scroll for same-page dropdown anchors */
+  document.querySelectorAll('.dropdown-item[href*="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      if (!href.includes('#')) return;
+      var hash   = href.split('#')[1];
+      var target = hash ? document.getElementById(hash) : null;
+      if (!target) return;
+      e.preventDefault();
+      if (menu) { menu.classList.remove('open'); if (btn) btn.classList.remove('active'); document.body.classList.remove('nav-open'); }
+      if (dropdown) dropdown.classList.remove('open');
+      var headerH = document.querySelector('header') ? document.querySelector('header').offsetHeight : 80;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - headerH, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

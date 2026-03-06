@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — OotyNext Travels</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    .blog-section { padding:5rem 3rem 7rem; background:var(--bg-main); }
+    .blog-main { max-width:1400px; margin:0 auto; }
+
+    /* ── HEADER & NAV — fully self-contained ── */
+
+    /* Desktop dropdown */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { display: inline-flex !important; align-items: center; gap: 5px; cursor: pointer; }
+    .chevron-icon { transition: transform 0.3s ease; flex-shrink: 0; display:inline-block; vertical-align:middle; margin-left:3px; }
+    .nav-dropdown.open .chevron-icon,
+    .nav-dropdown:hover .chevron-icon { transform: rotate(180deg); }
+
+    .nav-dropdown-menu {
+      display: block;
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      min-width: 240px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(45,122,79,0.18), 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(200,220,210,0.6);
+      padding: 6px 0;
+      z-index: 9999;
+      list-style: none; margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(.65,0,.35,1);
+    }
+    .nav-dropdown-menu::before {
+      content: ''; position: absolute; top: -6px; left: 50%;
+      width: 12px; height: 12px; background: #fff;
+      border-left: 1px solid rgba(200,220,210,0.6);
+      border-top: 1px solid rgba(200,220,210,0.6);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.open .nav-dropdown-menu {
+      opacity: 1; pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown-menu li { list-style: none; margin: 0; padding: 0; }
+    .dropdown-item {
+      display: flex !important; align-items: center; gap: 10px;
+      padding: 10px 18px; font-size: 0.87rem; font-weight: 500;
+      color: #1a3d28 !important; text-transform: none !important;
+      text-decoration: none; white-space: nowrap;
+      transition: background 0.18s, color 0.18s, padding-left 0.2s;
+      letter-spacing: 0.2px;
+    }
+    .dropdown-item::after { display: none !important; }
+    .dropdown-item svg { flex-shrink: 0; opacity: 0.7; transition: opacity 0.18s; }
+    .dropdown-item:hover { background: #f0f9f4; color: #1a5c30 !important; padding-left: 24px; }
+    .dropdown-item:hover svg { opacity: 1; }
+    .nav-dropdown-menu li:not(:last-child) .dropdown-item { border-bottom: 1px solid #f0f5f2; }
+
+    /* Mobile nav */
+    @media (max-width: 768px) {
+      header { padding: 0.85rem 1.25rem; }
+      .hamburger { display: flex !important; z-index: 1001; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+      .hamburger span { display: block; width: 24px; height: 2px; background: var(--primary-dark, #1f5c3a); border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+      .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+      nav ul {
+        display: flex; flex-direction: column;
+        position: fixed; top: 68px; left: 0; right: 0;
+        height: calc(100dvh - 68px);
+        background: rgba(240,250,244,0.98);
+        backdrop-filter: blur(16px);
+        padding: 1.5rem 1.25rem 2rem;
+        gap: 0; z-index: 998; overflow-y: auto;
+        transform: translateX(100%); opacity: 0; pointer-events: none;
+        transition: transform 0.35s cubic-bezier(.65,0,.35,1), opacity 0.3s ease;
+        border-top: 1.5px solid #b8ddc5;
+        list-style: none;
+      }
+      nav ul.open { transform: translateX(0); opacity: 1; pointer-events: all; }
+      nav ul li { width: 100%; border-bottom: 1px solid #b8ddc5; }
+      nav ul li:last-child { border-bottom: none; }
+      nav a { display: block; padding: 0.95rem 0; font-size: 0.97rem; font-weight: 600; letter-spacing: 0.8px; }
+      nav a::after { display: none; }
+      .cta-nav { display: block; text-align: center; margin-top: 1.2rem; padding: 13px 22px; font-size: 0.95rem; border-radius: 50px; }
+
+      /* Mobile dropdown */
+      .nav-dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important; pointer-events: all !important;
+        box-shadow: none; border: none; border-radius: 0;
+        background: #e8f5ed;
+        padding: 0; max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease;
+        display: block !important;
+      }
+      .nav-dropdown-menu::before { display: none; }
+      .nav-dropdown.open .nav-dropdown-menu { max-height: 600px; }
+      .dropdown-item { padding: 10px 1rem 10px 2.5rem !important; font-size: 0.87rem; border-bottom: 1px solid #b8ddc5 !important; }
+      .dropdown-item:hover { padding-left: 2.5rem !important; background: transparent; }
+      .nav-dropdown-toggle { width: 100%; display: flex !important; justify-content: space-between; }
+    }
+
+    /* Section Labels */
+    .blog-section-label {
+      display:flex; align-items:center; gap:1rem;
+      margin-bottom:2rem; margin-top:0.5rem;
+    }
+    .blog-section-label h2 { font-size:1.55rem; color:var(--primary-dark); white-space:nowrap; display:inline-flex; align-items:center; gap:8px; }
+    .blog-section-label .line {
+      flex:1; height:2px;
+      background:linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* Featured */
+    .blog-featured {
+      display:grid; grid-template-columns:1fr 1fr; gap:0;
+      border-radius:26px; overflow:hidden;
+      box-shadow:0 12px 40px var(--shadow-lg); margin-bottom:4rem;
+      transition:box-shadow 0.35s;
+    }
+    .blog-featured:hover { box-shadow:0 20px 60px var(--shadow-lg); }
+    .blog-featured-img { position:relative; overflow:hidden; min-height:460px; }
+    .blog-featured-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .blog-featured:hover .blog-featured-img img { transform:scale(1.04); }
+    .blog-featured-body {
+      background:var(--bg-card); padding:3.5rem;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    .blog-cat {
+      display:inline-block; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase;
+      background:var(--primary); color:#fff; padding:4px 14px; border-radius:20px;
+      font-weight:700; margin-bottom:1.2rem;
+    }
+    .blog-featured-body h2 { font-size:2rem; margin-bottom:1rem; line-height:1.3; color:var(--primary-dark); }
+    .blog-featured-body p { color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem; }
+    .blog-meta { display:flex; gap:1.5rem; font-size:0.82rem; color:var(--text-muted); margin-bottom:1.5rem; flex-wrap:wrap; }
+    .blog-meta span { display:flex; align-items:center; gap:5px; }
+    .read-more { display:inline-flex; align-items:center; gap:8px; color:var(--primary); font-weight:600; font-size:0.95rem; transition:gap 0.3s; margin-top:auto; padding-top:1rem; }
+    .read-more:hover { gap:14px; }
+
+    /* Standard grid */
+    .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-bottom:4rem; }
+    .blog-card {
+      background:var(--bg-card); border-radius:22px; overflow:hidden;
+      box-shadow:0 4px 20px var(--shadow); transition:transform 0.35s, box-shadow 0.35s;
+      display:flex; flex-direction:column;
+    }
+    .blog-card:hover { transform:translateY(-8px); box-shadow:0 16px 40px var(--shadow-lg); }
+    .blog-img-wrap { overflow:hidden; height:210px; flex-shrink:0; }
+    .blog-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .blog-card:hover .blog-img-wrap img { transform:scale(1.06); }
+    .blog-card-body { padding:1.8rem; flex:1; display:flex; flex-direction:column; }
+    .blog-card-body .blog-cat { font-size:0.68rem; }
+    .blog-card-body h3 { font-size:1.15rem; margin:0.8rem 0 0.7rem; line-height:1.35; color:var(--primary-dark); }
+    .blog-card-body p { font-size:0.88rem; color:var(--text-muted); line-height:1.7; flex:1; }
+
+    /* ── Top 10 — Professional Photo Cards ── */
+    .top10-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 4rem;
+    }
+    .top10-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 28px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.38s cubic-bezier(.22,.68,0,1.2), box-shadow 0.38s;
+      position: relative;
+      cursor: pointer;
+    }
+    .top10-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 22px 50px var(--shadow-lg);
+    }
+    /* Photo area */
+    .top10-img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .top10-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+      display: block;
+    }
+    .top10-card:hover .top10-img img { transform: scale(1.1); }
+    /* Rank badge — overlaid top-left on image */
+    .top10-num {
+      position: absolute;
+      top: 12px; left: 12px;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(10, 30, 18, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 800;
+      color: #fff;
+      z-index: 3;
+      line-height: 1;
+    }
+    /* Medal colours for top 3 */
+    .top10-card:nth-child(1) .top10-num { background: linear-gradient(135deg,#b8830a,#e0a820); border-color: rgba(255,220,100,0.4); }
+    .top10-card:nth-child(2) .top10-num { background: linear-gradient(135deg,#7a8a96,#a8b8c4); border-color: rgba(200,220,240,0.4); }
+    .top10-card:nth-child(3) .top10-num { background: linear-gradient(135deg,#8b5a3c,#c07844); border-color: rgba(220,180,140,0.4); }
+    /* Gradient overlay on image bottom */
+    .top10-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,30,18,0.70) 0%, transparent 52%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Category pill on image */
+    .top10-img .top10-cat-pill {
+      position: absolute; bottom: 12px; left: 12px; z-index: 2;
+      font-size: 0.6rem; letter-spacing: 1.8px; text-transform: uppercase;
+      background: var(--primary); color: #fff;
+      padding: 3px 10px; border-radius: 20px; font-weight: 700;
+    }
+    /* Text body */
+    .top10-body {
+      padding: 1.1rem 1.3rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      border-top: 3px solid var(--primary);
+      background: var(--bg-card);
+    }
+    .top10-card:nth-child(1) .top10-body { border-top-color: #d4a83c; }
+    .top10-card:nth-child(2) .top10-body { border-top-color: #a8b8c4; }
+    .top10-card:nth-child(3) .top10-body { border-top-color: #c07844; }
+    .top10-body h3 {
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--primary-dark);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin: 0;
+    }
+    .top10-body p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .top10-body .blog-cat { display: none; }
+
+    /* Toy Train Feature */
+        .train-feature {
+      border-radius:28px; overflow:hidden; position:relative;
+      margin-bottom:4rem; box-shadow:0 16px 50px var(--shadow-lg);
+      min-height:580px;
+    }
+    .train-feature-img { position:absolute; inset:0; }
+    .train-feature-img img { width:100%; height:100%; object-fit:cover; }
+    .train-feature-overlay {
+      position:relative; z-index:2;
+      min-height:580px;
+      background:linear-gradient(135deg, rgba(10,38,20,0.96) 0%, rgba(30,90,55,0.82) 50%, rgba(45,122,79,0.35) 100%);
+      display:flex; align-items:center; padding:4rem;
+    }
+    .train-content { max-width:600px; }
+    .train-content .blog-cat { background:var(--gold); margin-bottom:1rem; }
+    .train-content h2 { font-size:2.5rem; color:#fff; margin-bottom:1rem; line-height:1.2; }
+    .train-content p { color:rgba(255,255,255,0.88); font-size:1rem; line-height:1.78; margin-bottom:2rem; }
+    .train-facts { display:flex; gap:2.5rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .train-fact .num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:800; color:var(--gold-light); line-height:1; }
+    .train-fact .lbl { font-size:0.73rem; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:1.5px; margin-top:4px; }
+    .btn-white {
+      display:inline-flex; align-items:center; gap:10px;
+      background:#fff; color:var(--primary-dark);
+      font-weight:700; font-size:0.95rem;
+      padding:14px 30px; border-radius:50px; border:none; cursor:pointer;
+      transition:all 0.3s; box-shadow:0 4px 18px rgba(0,0,0,0.25);
+    }
+    .btn-white:hover { background:var(--accent); transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.3); }
+    .btn-white svg { stroke:var(--primary-dark); }
+    .icon-btn { display:inline-flex; align-items:center; gap:8px; }
+    .blog-meta span { display:flex; align-items:center; gap:5px; font-size:0.82rem; color:var(--text-muted); }
+
+    /* Seasons */
+    .season-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:4rem; }
+    .season-card {
+      border-radius:20px; overflow:hidden; position:relative; height:280px;
+      box-shadow:0 6px 24px var(--shadow); transition:transform 0.35s, box-shadow 0.35s; cursor:pointer;
+    }
+    .season-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px var(--shadow-lg); }
+    .season-card img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .season-card:hover img { transform:scale(1.06); }
+    .season-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(15,50,28,0.93) 0%, rgba(15,50,28,0.1) 65%);
+      display:flex; flex-direction:column; justify-content:flex-end; padding:1.5rem;
+    }
+    .season-badge {
+      display:inline-block; font-size:0.63rem; letter-spacing:2px; text-transform:uppercase;
+      background:var(--gold); color:#fff; padding:3px 10px; border-radius:12px;
+      font-weight:700; margin-bottom:0.6rem; width:fit-content;
+    }
+    .season-overlay h3 { font-size:1.05rem; color:#fff; margin-bottom:0.4rem; }
+    .season-overlay p { font-size:0.77rem; color:rgba(255,255,255,0.82); line-height:1.5; }
+
+    /* Guide cards */
+    .guide-grid { display:grid; grid-template-columns:1fr; gap:1.8rem; margin-bottom:4rem; }
+    .guide-card {
+      background:var(--bg-card); border-radius:22px; overflow:hidden;
+      box-shadow:0 4px 20px var(--shadow);
+      display:grid; grid-template-columns:300px 1fr;
+      transition:transform 0.35s, box-shadow 0.35s;
+    }
+    .guide-card:hover { transform:translateY(-5px); box-shadow:0 16px 40px var(--shadow-lg); }
+    .guide-img { overflow:hidden; }
+    .guide-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .guide-card:hover .guide-img img { transform:scale(1.04); }
+    .guide-body { padding:2.4rem; display:flex; flex-direction:column; justify-content:center; }
+    .guide-body .blog-cat { margin-bottom:0.8rem; }
+    .guide-body h3 { font-size:1.45rem; margin-bottom:0.8rem; line-height:1.3; color:var(--primary-dark); }
+    .guide-body p { font-size:0.92rem; color:var(--text-muted); line-height:1.75; margin-bottom:1.2rem; }
+    .guide-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1.3rem; }
+    .guide-tag { font-size:0.72rem; padding:4px 12px; border-radius:20px; background:var(--accent2); color:var(--primary-dark); font-weight:500; }
+
+    /* Hidden gems */
+    .hidden-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:4rem; }
+    .hidden-card {
+      background:var(--bg-card); border-radius:20px; overflow:hidden;
+      box-shadow:0 4px 18px var(--shadow); transition:transform 0.35s, box-shadow 0.35s; position:relative;
+    }
+    .hidden-card:hover { transform:translateY(-7px); box-shadow:0 16px 36px var(--shadow-lg); }
+    .hidden-img { height:190px; overflow:hidden; }
+    .hidden-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .hidden-card:hover .hidden-img img { transform:scale(1.07); }
+    .secret-badge {
+      position:absolute; top:14px; right:14px;
+      background:rgba(15,50,28,0.85); color:var(--accent);
+      font-size:0.62rem; letter-spacing:2px; text-transform:uppercase;
+      padding:4px 10px; border-radius:12px; font-weight:700;
+    }
+    .hidden-body { padding:1.5rem; }
+    .hidden-body .blog-cat { font-size:0.65rem; margin-bottom:0.6rem; }
+    .hidden-body h3 { font-size:1.05rem; margin-bottom:0.5rem; color:var(--primary-dark); }
+    .hidden-body p { font-size:0.83rem; color:var(--text-muted); line-height:1.6; }
+
+    /* Weekend banner */
+    .weekend-banner {
+      background:linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      border-radius:24px; padding:3.5rem;
+      margin-bottom:4rem;
+      display:grid; grid-template-columns:1fr auto; align-items:center; gap:2.5rem;
+      box-shadow:0 12px 40px var(--shadow-lg);
+    }
+    .weekend-banner h2 { font-size:2rem; color:#fff; margin-bottom:0.8rem; }
+    .weekend-banner p { color:rgba(255,255,255,0.82); font-size:0.97rem; line-height:1.75; max-width:660px; }
+    .weekend-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:1.2rem; }
+    .weekend-pill { background:rgba(255,255,255,0.15); color:#fff; font-size:0.77rem; padding:5px 14px; border-radius:30px; font-weight:500; }
+    .weekend-cta { flex-shrink:0; }
+    .btn-solid-white { background:#fff; color:var(--primary-dark); font-weight:700; border:none; padding:16px 32px; border-radius:50px; font-size:1rem; cursor:pointer; transition:all 0.3s; display:inline-block; }
+    .btn-solid-white:hover { background:var(--accent); transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,0.2); }
+
+    /* Newsletter */
+    .newsletter-section { padding:5rem 3rem; background:var(--primary); text-align:center; }
+    .newsletter-inner { max-width:600px; margin:0 auto; }
+    .newsletter-section h2 { font-size:2.2rem; color:#fff; margin-bottom:1rem; }
+    .newsletter-section p { color:rgba(255,255,255,0.8); margin-bottom:2rem; }
+    .newsletter-form { display:flex; gap:1rem; max-width:480px; margin:0 auto; }
+    .newsletter-form input { flex:1; padding:14px 20px; border-radius:50px; border:none; font-size:0.95rem; font-family:'DM Sans',sans-serif; outline:none; background:rgba(255,255,255,0.95); color:var(--text-dark); }
+    .newsletter-form button { padding:14px 28px; background:var(--primary-dark); color:#fff; border:none; border-radius:50px; font-weight:600; cursor:pointer; white-space:nowrap; transition:all 0.3s; font-family:'DM Sans',sans-serif; }
+    .newsletter-form button:hover { background:#0d1f14; transform:scale(1.04); }
+/* Responsive */
+    @media(max-width:1200px){
+      .season-grid { grid-template-columns:repeat(2,1fr); }
+      .top10-grid { grid-template-columns: repeat(4,1fr); }
+    }
+    @media(max-width:1024px){
+      .blog-featured { grid-template-columns:1fr; }
+      .blog-featured-img { min-height:280px; }
+      .blog-grid { grid-template-columns:repeat(2,1fr); }
+      .top10-grid { grid-template-columns: repeat(3,1fr); }
+      .guide-card { grid-template-columns:220px 1fr; }
+      .hidden-grid { grid-template-columns:repeat(2,1fr); }
+      .train-feature-img { height:380px; }
+      .train-content h2 { font-size:2rem; }
+    }
+    @media(max-width:768px){
+      .blog-section { padding:3rem 1.2rem 5rem; }
+      .blog-grid { grid-template-columns:1fr; }
+      /* On mobile: switch to horizontal card — image left, text right */
+      .top10-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .top10-card {
+        flex-direction: row;
+        border-radius: 16px;
+        min-height: 100px;
+      }
+      .top10-card:hover {
+        transform: translateX(4px);
+      }
+      .top10-img {
+        width: 120px;
+        min-width: 120px;
+        height: auto;
+        min-height: 110px;
+        border-radius: 0;
+        flex-shrink: 0;
+      }
+      .top10-img::after {
+        background: linear-gradient(to right, rgba(10,30,18,0.55) 0%, transparent 60%);
+      }
+      .top10-num {
+        width: 36px; height: 36px;
+        font-size: 0.85rem;
+        border-radius: 10px;
+        top: 10px; left: 10px;
+      }
+      .top10-img .top10-cat-pill {
+        bottom: auto;
+        top: 10px; left: auto; right: 8px;
+        font-size: 0.55rem;
+        padding: 2px 7px;
+      }
+      .top10-body {
+        padding: 0.9rem 1rem;
+        border-top: none;
+        border-left: 3px solid var(--primary);
+        justify-content: center;
+        gap: 0.3rem;
+      }
+      .top10-card:nth-child(1) .top10-body { border-left-color: #d4a83c; border-top: none; }
+      .top10-card:nth-child(2) .top10-body { border-left-color: #a8b8c4; border-top: none; }
+      .top10-card:nth-child(3) .top10-body { border-left-color: #c07844; border-top: none; }
+      .top10-body h3 { font-size: 0.9rem; }
+      .top10-body p { font-size: 0.74rem; line-height: 1.5; }
+      .guide-card { grid-template-columns:1fr; }
+      .guide-img { height:200px; }
+      .season-grid { grid-template-columns:repeat(2,1fr); }
+      .hidden-grid { grid-template-columns:1fr; }
+      .train-feature-img { height:220px; }
+      .train-feature-overlay { position:relative; background:var(--primary-dark); padding:2rem 1.5rem; }
+      .train-feature { overflow:visible; }
+      .train-content { max-width:100%; }
+      .train-content h2 { font-size:1.6rem; }
+      .train-facts { gap:1.5rem; }
+      .weekend-banner { grid-template-columns:1fr; }
+      .newsletter-form { flex-direction:column; }
+      .newsletter-section { padding:4rem 1.5rem; }
+      .blog-section-label h2 { font-size:1.2rem; }
+    }
+    @media(max-width:480px){
+      .top10-img {
+        width: 100px;
+        min-width: 100px;
+        min-height: 100px;
+      }
+      .top10-body h3 { font-size: 0.85rem; }
+      .top10-body p { font-size: 0.72rem; }
+    }
+
+    
+  </style>
+
+<!-- ═══ NEW FEATURE STYLES ═══ -->
+<style>
+/* ── Reading Progress Bar ── */
+#reading-progress {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  height: 4px; width: 0%;
+  background: linear-gradient(90deg, #2d7a4f, #c8a84b, #2d7a4f);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(45,122,79,0.6);
+}
+@keyframes shimmer { 0%{background-position:0% 0%} 100%{background-position:200% 0%} }
+
+/* ── Blog Search Bar ── */
+.blog-search-wrap {
+  max-width: 680px; margin: 0 auto 3.5rem;
+  position: relative;
+}
+.blog-search-wrap input {
+  width: 100%; padding: 18px 60px 18px 24px;
+  border-radius: 50px; border: 2px solid var(--border);
+  background: var(--bg-card); font-family: 'DM Sans', sans-serif;
+  font-size: 1rem; color: var(--text-dark); outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+.blog-search-wrap input:focus {
+  border-color: var(--primary); box-shadow: 0 4px 24px rgba(45,122,79,0.2);
+}
+.blog-search-wrap input::placeholder { color: var(--text-muted); }
+.blog-search-btn {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: var(--primary); border: none; border-radius: 50%;
+  width: 44px; height: 44px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s, transform 0.2s;
+}
+.blog-search-btn:hover { background: var(--primary-dark); transform: translateY(-50%) scale(1.08); }
+.search-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; justify-content: center; }
+.search-tag {
+  font-size: 0.75rem; padding: 5px 14px; border-radius: 20px;
+  background: var(--accent2); color: var(--primary-dark); cursor: pointer;
+  border: 1px solid var(--border); font-weight: 500; transition: all 0.2s;
+}
+.search-tag:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ── Image Hover Info ── */
+.blog-img-wrap, .hidden-img, .top10-img, .guide-img, .blog-featured-img { position: relative; }
+.img-hover-info {
+  position: absolute; inset: 0; background: rgba(10,40,20,0.82);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.35s; padding: 1.2rem; text-align: center;
+  backdrop-filter: blur(4px);
+}
+.img-hover-info span { color: #fff; font-size: 0.82rem; line-height: 1.5; }
+.img-hover-info .img-tag {
+  display: inline-block; background: var(--gold); color: #fff;
+  font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 12px; font-weight: 700; margin-bottom: 8px;
+}
+.blog-img-wrap:hover .img-hover-info,
+.hidden-img:hover .img-hover-info,
+.guide-img:hover .img-hover-info { opacity: 1; }
+
+/* ── Author Profile Cards ── */
+.authors-section { margin-bottom: 4rem; }
+.authors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.author-card {
+  background: var(--bg-card); border-radius: 22px; padding: 2rem 1.5rem;
+  text-align: center; box-shadow: 0 4px 20px var(--shadow);
+  transition: transform 0.35s, box-shadow 0.35s; position: relative; overflow: hidden;
+}
+.author-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+}
+.author-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px var(--shadow-lg); }
+.author-avatar {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(45,122,79,0.35);
+}
+.author-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 4px; }
+.author-role { font-size: 0.72rem; color: var(--primary); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.8rem; }
+.author-bio { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+.author-stats { display: flex; justify-content: center; gap: 1.5rem; }
+.author-stat .val { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+.author-stat .lbl { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── Popular Articles ── */
+.popular-section { margin-bottom: 4rem; }
+.popular-list { display: flex; flex-direction: column; gap: 1rem; }
+.popular-item {
+  background: var(--bg-card); border-radius: 16px; padding: 1.2rem 1.6rem;
+  display: flex; align-items: center; gap: 1.4rem;
+  box-shadow: 0 3px 14px var(--shadow); transition: transform 0.3s, box-shadow 0.3s;
+  border-left: 4px solid transparent;
+}
+.popular-item:hover { transform: translateX(6px); box-shadow: 0 8px 28px var(--shadow-lg); border-left-color: var(--primary); }
+.popular-rank {
+  font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 800;
+  color: var(--border); min-width: 36px; line-height: 1;
+}
+.popular-item:nth-child(1) .popular-rank { color: #c8a84b; }
+.popular-item:nth-child(2) .popular-rank { color: #b0b0b0; }
+.popular-item:nth-child(3) .popular-rank { color: #a0705a; }
+.popular-info { flex: 1; }
+.popular-info h4 { font-size: 0.98rem; color: var(--primary-dark); margin-bottom: 4px; line-height: 1.3; }
+.popular-info p { font-size: 0.78rem; color: var(--text-muted); }
+.popular-views { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+
+/* ── Travel Map Section ── */
+.map-section { margin-bottom: 4rem; }
+.map-container {
+  background: var(--bg-card); border-radius: 24px; overflow: hidden;
+  box-shadow: 0 8px 32px var(--shadow-lg); position: relative;
+}
+.map-header { padding: 2rem 2.5rem 1.5rem; border-bottom: 1px solid var(--border); }
+.map-header h3 { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 4px; }
+.map-header p { font-size: 0.88rem; color: var(--text-muted); }
+.map-canvas {
+  position: relative; height: 420px;
+  background: linear-gradient(160deg, #d4e8d8 0%, #b8d4be 30%, #8fba98 60%, #6a9e76 100%);
+  overflow: hidden;
+}
+.map-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-pin {
+  position: absolute; cursor: pointer;
+  transform: translate(-50%, -100%);
+  transition: transform 0.2s;
+}
+.map-pin:hover { transform: translate(-50%, -100%) scale(1.2); }
+.map-pin .pin-dot {
+  width: 14px; height: 14px; background: var(--primary); border-radius: 50%;
+  border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  margin: 0 auto;
+}
+.map-pin .pin-label {
+  background: rgba(10,40,20,0.9); color: #fff; font-size: 0.7rem;
+  padding: 3px 8px; border-radius: 8px; white-space: nowrap;
+  margin-bottom: 4px; text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.map-pin.featured .pin-dot { background: var(--gold); width: 18px; height: 18px; }
+.map-legend { display: flex; gap: 2rem; padding: 1.2rem 2.5rem; flex-wrap: wrap; }
+.map-legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ── Quote Section ── */
+.quote-section {
+  margin-bottom: 4rem;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #1a5230 100%);
+  border-radius: 28px; padding: 4rem;
+  position: relative; overflow: hidden;
+  box-shadow: 0 12px 40px var(--shadow-lg);
+}
+.quote-section::before {
+  content: '\201C';
+  position: absolute; top: -20px; left: 30px;
+  font-family: 'Playfair Display', serif; font-size: 14rem;
+  color: rgba(255,255,255,0.06); line-height: 1; pointer-events: none;
+}
+.quote-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.quote-stars { color: var(--gold); font-size: 1.2rem; margin-bottom: 1.5rem; letter-spacing: 4px; }
+.quote-text {
+  font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #fff;
+  line-height: 1.6; font-style: italic; margin-bottom: 2rem;
+}
+.quote-author { display: flex; align-items: center; gap: 1rem; justify-content: center; }
+.quote-avatar {
+  width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--gold);
+  background: linear-gradient(135deg, #2d7a4f, #c8a84b);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; color: #fff; font-weight: 700; font-size: 1.1rem;
+}
+.quote-author-info .name { color: #fff; font-weight: 600; font-size: 0.95rem; }
+.quote-author-info .loc { color: rgba(255,255,255,0.6); font-size: 0.8rem; }
+.quote-dots { display: flex; gap: 8px; justify-content: center; margin-top: 2rem; }
+.quote-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.3s; }
+.quote-dot.active { background: var(--gold); transform: scale(1.3); }
+
+/* ── Instagram Grid ── */
+.insta-section { margin-bottom: 4rem; }
+.insta-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+.insta-handle { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--primary); font-size: 0.95rem; }
+.insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.insta-item {
+  aspect-ratio: 1; border-radius: 12px; overflow: hidden; cursor: pointer;
+  position: relative; background: var(--border);
+}
+.insta-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.insta-item:hover img { transform: scale(1.1); }
+.insta-overlay {
+  position: absolute; inset: 0; background: rgba(10,40,20,0.75);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s; flex-direction: column; gap: 6px;
+}
+.insta-item:hover .insta-overlay { opacity: 1; }
+.insta-overlay span { color: #fff; font-size: 0.72rem; font-weight: 600; }
+
+/* ── Travel Planner Box ── */
+.planner-section { margin-bottom: 4rem; }
+.planner-box {
+  background: var(--bg-card); border-radius: 28px;
+  box-shadow: 0 8px 32px var(--shadow-lg); overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1.2fr;
+}
+.planner-left {
+  background: linear-gradient(160deg, var(--primary-dark), #1d5e38);
+  padding: 3rem; display: flex; flex-direction: column; justify-content: space-between;
+}
+.planner-left h3 { font-size: 1.8rem; color: #fff; margin-bottom: 0.8rem; }
+.planner-left p { color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; }
+.planner-checklist { list-style: none; padding: 0; margin: 0; }
+.planner-checklist li {
+  color: rgba(255,255,255,0.88); font-size: 0.85rem; padding: 6px 0;
+  display: flex; align-items: center; gap: 10px;
+}
+.planner-checklist li::before {
+  content: '✓'; background: var(--gold); color: #fff;
+  width: 20px; height: 20px; border-radius: 50%; font-size: 0.7rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-weight: 700;
+}
+.planner-right { padding: 2.5rem; }
+.planner-right h4 { font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 1.5rem; font-family: 'Playfair Display', serif; }
+.planner-form { display: flex; flex-direction: column; gap: 1rem; }
+.planner-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.planner-field label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.planner-field input, .planner-field select {
+  width: 100%; padding: 11px 14px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--bg-main);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text-dark);
+  outline: none; transition: border-color 0.3s;
+}
+.planner-field input:focus, .planner-field select:focus { border-color: var(--primary); }
+.planner-submit {
+  background: var(--primary); color: #fff; border: none; border-radius: 50px;
+  padding: 14px 28px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.planner-submit:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,122,79,0.35); }
+
+/* ── Floating Share Buttons ── */
+.floating-share {
+  position: fixed; right: 24px; bottom: 50%;
+  transform: translateY(50%); z-index: 1000;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.share-btn {
+  width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2); transition: all 0.3s;
+  color: #fff; font-size: 0.8rem; font-weight: 700; position: relative;
+}
+.share-btn::after {
+  content: attr(data-label); position: absolute; right: 56px; top: 50%; transform: translateY(-50%);
+  background: rgba(10,40,20,0.9); color: #fff; font-size: 0.72rem; white-space: nowrap;
+  padding: 5px 10px; border-radius: 8px; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s; font-family: 'DM Sans', sans-serif;
+}
+.share-btn:hover::after { opacity: 1; }
+.share-btn:hover { transform: scale(1.12) translateX(-3px); }
+.share-fb { background: #1877f2; }
+.share-tw { background: #1da1f2; }
+.share-wa { background: #25d366; }
+.share-ln { background: #0077b5; }
+.share-cp { background: var(--primary); }
+.share-copy-success { background: #16a34a !important; }
+
+/* ── Responsive additions ── */
+@media(max-width:1024px) {
+  .authors-grid { grid-template-columns: repeat(2,1fr); }
+  .insta-grid { grid-template-columns: repeat(4,1fr); }
+  .planner-box { grid-template-columns: 1fr; }
+  .planner-left { padding: 2.5rem; }
+}
+@media(max-width:768px) {
+  .authors-grid { grid-template-columns: repeat(2,1fr); }
+  .insta-grid { grid-template-columns: repeat(3,1fr); }
+  .quote-text { font-size: 1.25rem; }
+  .floating-share { right: 12px; }
+  .share-btn { width: 40px; height: 40px; }
+  .planner-row { grid-template-columns: 1fr; }
+  .map-canvas { height: 280px; }
+}
+</style>
+
+</head>
+<body>
+<!-- Reading Progress Bar -->
+<div id="reading-progress"></div>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div><div class="logo-text">Ooty Next Travels</div><div class="logo-tagline">Your Next Great Escape</div></div>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <nav><ul id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="attractions.html">Attractions</a></li>
+      <li class="nav-dropdown">
+        <a href="blog.html" class="active nav-dropdown-toggle">
+          Blog
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chevron-icon"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="#editors-pick" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Editor's Pick
+          </a></li>
+          <li><a href="#top10" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+            Top 10 Places in Ooty
+          </a></li>
+          <li><a href="#toy-train" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg>
+            Nilgiri Toy Train
+          </a></li>
+          <li><a href="#best-time" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Best Time to Visit
+          </a></li>
+          <li><a href="#travel-guide" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            First-Time Visitor Guide
+          </a></li>
+          <li><a href="#hidden-places" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            Hidden Places
+          </a></li>
+          <li><a href="#weekend-getaway" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg>
+            Weekend Getaway
+          </a></li>
+          <li><a href="#more-blogs" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+            More Articles
+          </a></li>
+        </ul>
+      </li>
+      <li><a href="booking.html" class="cta-nav">Book Now</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="page-hero" style="background:linear-gradient(135deg,rgba(20,60,35,0.88) 0%,rgba(45,122,79,0.7) 100%), url('tea.jpg') center/cover;">
+  <div class="page-hero-content">
+    <div class="badge">Nilgiri Stories</div>
+    <h1 class="playfair">Travel Blog &<br>Insider Guides</h1>
+    <p>Local insights, travel tips, and stories from the heart of the Nilgiris — written by our expert guides.</p>
+  </div>
+</section>
+
+<section class="blog-section">
+  <div class="blog-main">
+
+    <!-- EDITOR'S PICK -->
+    <div class="blog-section-label" id="editors-pick">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Editor's Pick</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="blog-featured">
+      <div class="blog-featured-img">
+        <img src="https://img.freepik.com/free-photo/asian-woman-wearing-chinese-traditional-dress-ban-rak-thai-village-mae-hong-son-province-thailand_335224-1169.jpg?semt=ais_hybrid&w=740&q=80" alt="Doddabetta at Sunrise">
+        <div class="img-hover-info">
+          <span class="img-tag">Adventure</span>
+          <span>📍 Doddabetta Peak, 2,637m</span><br>
+          <span style="margin-top:6px;display:block;">Best at 5:30 AM · Misty Season: Oct–Nov</span>
+        </div>
+      </div>
+      <div class="blog-featured-body">
+        <span class="blog-cat">Adventure</span>
+        <h2 class="playfair">Watching the Sun Rise from Doddabetta Peak: A Complete Guide</h2>
+        <div class="blog-meta">
+          <span>March 2026</span>
+          <span>8 min read</span>
+          <span>Ravi Kumar</span>
+        </div>
+        <p>There are few experiences more humbling than watching the sun pierce through layers of mist at 2,637 metres above sea level. We take you through everything you need to know — from the best time to start, what to bring, and which hidden path gives the most unobstructed view of the plains below.</p>
+        <a href="#" class="read-more">Read Full Guide <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+
+    <!-- TOP 10 PLACES -->
+    <div class="blog-section-label" id="top10">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg> Top 10 Places to Visit in Ooty</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="top10-grid">
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">01</div>
+          <img src="ooty2.jpg" alt="Ooty Lake">
+          <span class="top10-cat-pill">Lake</span>
+        </div>
+        <div class="top10-body">
+          <h3>Ooty Lake</h3>
+          <p>A serene man-made lake built in 1825, ideal for boating and lakeside strolls. Morning mist over the water is truly magical.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">02</div>
+          <img src="ooty3.jpg" alt="Toy Train">
+          <span class="top10-cat-pill">Heritage</span>
+        </div>
+        <div class="top10-body">
+          <h3>Nilgiri Mountain Railway</h3>
+          <p>A UNESCO World Heritage steam train winding through tea gardens, tunnels, and breathtaking valleys — an unmissable journey.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">03</div>
+          <img src="ooty1.jpg" alt="Botanical Garden">
+          <span class="top10-cat-pill">Garden</span>
+        </div>
+        <div class="top10-body">
+          <h3>Government Botanical Garden</h3>
+          <p>Spread over 22 hectares, this 160-year-old garden houses over 650 plant species including a 20-million-year-old fossilised tree.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">04</div>
+          <img src="tea.jpg" alt="Tea Factory">
+          <span class="top10-cat-pill">Culture</span>
+        </div>
+        <div class="top10-body">
+          <h3>Tea Factory & Museum</h3>
+          <p>Go behind the scenes of a working Nilgiri tea factory. Watch, smell, and taste freshly processed tea straight from the mountain slopes.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">05</div>
+          <img src="ooty5.png" alt="Doddabetta">
+          <span class="top10-cat-pill">Peak</span>
+        </div>
+        <div class="top10-body">
+          <h3>Doddabetta Peak</h3>
+          <p>The highest peak in the Nilgiris at 2,637m. On clear days, views stretch all the way to the Coimbatore plains shimmering below.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">06</div>
+          <img src="nili.jpg" alt="Mudumalai">
+          <span class="top10-cat-pill">Wildlife</span>
+        </div>
+        <div class="top10-body">
+          <h3>Mudumalai Tiger Reserve</h3>
+          <p>One of India's oldest wildlife sanctuaries. Home to tigers, elephants, leopards and over 270 species of birds in pristine forest.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">07</div>
+          <img src="ooty2.jpg" alt="Pykara">
+          <span class="top10-cat-pill">Waterfall</span>
+        </div>
+        <div class="top10-body">
+          <h3>Pykara Lake & Falls</h3>
+          <p>A hidden gem 21km from Ooty. The cascading falls and glassy lake are best visited in the early morning before crowds arrive.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">08</div>
+          <img src="ooty1.jpg" alt="Rose Garden">
+          <span class="top10-cat-pill">Garden</span>
+        </div>
+        <div class="top10-body">
+          <h3>Rose Garden</h3>
+          <p>Asia's largest rose garden with over 20,000 varieties in full bloom. The sight and scent in April–May is absolutely unforgettable.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">09</div>
+          <img src="ooty3.jpg" alt="Emerald Lake">
+          <span class="top10-cat-pill">Nature</span>
+        </div>
+        <div class="top10-body">
+          <h3>Emerald Lake</h3>
+          <p>Tucked inside the Nilgiri Biosphere Reserve — a photographer's paradise. Best at sunrise when mist hangs low over the water.</p>
+        </div>
+      </div>
+      <div class="top10-card">
+        <div class="top10-img">
+          <div class="top10-num">10</div>
+          <img src="tea.jpg" alt="Avalanche Valley">
+          <span class="top10-cat-pill">Scenic</span>
+        </div>
+        <div class="top10-body">
+          <h3>Avalanche Valley</h3>
+          <p>A remote valley of rivers, forests, and open meadows — barely touched by tourism. Bring a picnic and spend a full day here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NILGIRI TOY TRAIN -->
+    <div class="blog-section-label" id="toy-train">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg> Experience the Famous Nilgiri Toy Train</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="train-feature">
+      <div class="train-feature-img"><img src="ooty3.jpg" alt="Nilgiri Toy Train"></div>
+      <div class="train-feature-overlay">
+        <div class="train-content">
+          <span class="blog-cat">UNESCO Heritage</span>
+          <h2 class="playfair">Ride the Nilgiri Mountain Railway: The Complete Experience</h2>
+          <div class="train-facts">
+            <div class="train-fact"><div class="num">46km</div><div class="lbl">Total Route</div></div>
+            <div class="train-fact"><div class="num">1908</div><div class="lbl">Year Built</div></div>
+            <div class="train-fact"><div class="num">208</div><div class="lbl">Curves & Bends</div></div>
+            <div class="train-fact"><div class="num">16</div><div class="lbl">Tunnels</div></div>
+          </div>
+          <p>One of only three mountain railways in India listed as a UNESCO World Heritage Site. Running from Mettupalayam to Ooty, the steam-powered train climbs from 326m to 2,203m — the steepest rack railway in Asia. We reveal which carriage to book, the best window seat, and why the downhill return journey is equally spectacular.</p>
+          <a href="booking.html" class="btn btn-white">Plan Your Train Journey <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEST TIME TO VISIT -->
+    <div class="blog-section-label" id="best-time">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Best Time to Visit Ooty</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="season-grid">
+      <div class="season-card">
+        <img src="ooty1.jpg" alt="Summer">
+        <div class="season-overlay">
+          <div class="season-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> April – June</div>
+          <h3 class="playfair">Summer — Peak Season</h3>
+          <p>Pleasant 15–25°C days. Flower festival in May. Busiest season — book well in advance.</p>
+        </div>
+      </div>
+      <div class="season-card">
+        <img src="tea.jpg" alt="Monsoon">
+        <div class="season-overlay">
+          <div class="season-badge">July – September</div>
+          <h3 class="playfair">Monsoon — Lush & Misty</h3>
+          <p>Heavy rainfall turns the hills emerald green. Fewer crowds, lower prices, dramatic waterfalls.</p>
+        </div>
+      </div>
+      <div class="season-card">
+        <img src="ooty5.png" alt="Autumn">
+        <div class="season-overlay">
+          <div class="season-badge">Oct – November</div>
+          <h3 class="playfair">Autumn — Best Weather</h3>
+          <p>Post-monsoon clarity with golden light. Ideal for trekking and photography. Our favourite time.</p>
+        </div>
+      </div>
+      <div class="season-card">
+        <img src="ooty2.jpg" alt="Winter">
+        <div class="season-overlay">
+          <div class="season-badge">Dec – March</div>
+          <h3 class="playfair">Winter — Cool & Romantic</h3>
+          <p>Temperatures drop to 5°C. Misty mornings, crackling fireplaces, and fewer tourists — truly magical.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIRST-TIME VISITOR GUIDE -->
+    <div class="blog-section-label" id="travel-guide">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Ooty Travel Guide for First-Time Visitors</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <div class="guide-img"><img src="ooty2.jpg" alt="Getting to Ooty"></div>
+        <div class="guide-body">
+          <span class="blog-cat">Getting There</span>
+          <h3 class="playfair">How to Reach Ooty: Every Route Explained</h3>
+          <p>Ooty is accessible by road from Coimbatore (90km), Mysuru (130km), and Bangalore (300km). The nearest airport is Coimbatore International. The most scenic option? Board the Nilgiri Mountain Railway from Mettupalayam and arrive in style — the journey is an experience in itself.</p>
+          <div class="guide-tags">
+            <span class="guide-tag">Nearest Airport: Coimbatore</span>
+            <span class="guide-tag">Train from Mettupalayam</span>
+            <span class="guide-tag">Bus from Bangalore & Chennai</span>
+            <span class="guide-tag">Drive via Coonoor Ghats</span>
+          </div>
+          <a href="#" class="read-more">Read Full Route Guide <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-img"><img src="ooty1.jpg" alt="Where to Stay"></div>
+        <div class="guide-body">
+          <span class="blog-cat">Accommodation</span>
+          <h3 class="playfair">Where to Stay in Ooty: Neighbourhoods & Tips</h3>
+          <p>Charing Cross is the bustling heart of town with easy access to restaurants and shops. For peace and panoramic views, choose Fern Hill or Shooting Range Road. Budget travellers will find good guesthouses near the bus stand, while luxury seekers should look at the heritage bungalow stays in the upper hills.</p>
+          <div class="guide-tags">
+            <span class="guide-tag">Heritage Bungalows</span>
+            <span class="guide-tag">Boutique Hill Stays</span>
+            <span class="guide-tag">Camping Options</span>
+            <span class="guide-tag">Budget Guesthouses</span>
+          </div>
+          <a href="booking.html" class="read-more">Book Your Stay <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-img"><img src="tea.jpg" alt="Food in Ooty"></div>
+        <div class="guide-body">
+          <span class="blog-cat">Food & Drink</span>
+          <h3 class="playfair">What to Eat in Ooty: A First-Timer's Food Guide</h3>
+          <p>Don't leave without trying fresh Nilgiri tea, homemade chocolate from the Charing Cross shops, and hot varagu (millet) pongal at a roadside stall. The local Toda tribal cuisine — including a millet porridge called naati — is increasingly available at curated experiences our team can arrange for you.</p>
+          <div class="guide-tags">
+            <span class="guide-tag">Homemade Ooty Chocolate</span>
+            <span class="guide-tag">Nilgiri Tea Tasting</span>
+            <span class="guide-tag">Tribal Toda Cuisine</span>
+            <span class="guide-tag">Varkey Biscuits</span>
+          </div>
+          <a href="#" class="read-more">Explore Food Guide <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIDDEN PLACES -->
+    <div class="blog-section-label" id="hidden-places">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> Hidden Places in Ooty Most Tourists Miss</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="hidden-grid">
+      <div class="hidden-card">
+        <div class="hidden-img"><img src="ooty5.png" alt="Mukurthi"></div>
+        <div class="secret-badge">Hidden Gem</div>
+        <div class="hidden-body">
+          <span class="blog-cat">Trekking</span>
+          <h3 class="playfair">Mukurthi National Park</h3>
+          <p>A remote plateau above Ooty rarely visited by tourists. Home to the endangered Nilgiri tahr and ancient shola grasslands. Permits required — we can arrange them for you.</p>
+        </div>
+      </div>
+      <div class="hidden-card">
+        <div class="hidden-img"><img src="ooty2.jpg" alt="Parsons Valley"></div>
+        <div class="secret-badge">Hidden Gem</div>
+        <div class="hidden-body">
+          <span class="blog-cat">Nature</span>
+          <h3 class="playfair">Parsons Valley Reservoir</h3>
+          <p>A restricted-access reservoir surrounded by pristine forest. No crowds, no noise — just the sound of wind through eucalyptus trees and birdsong echoing over the water.</p>
+        </div>
+      </div>
+      <div class="hidden-card">
+        <div class="hidden-img"><img src="nili.jpg" alt="Sims Park"></div>
+        <div class="secret-badge">Hidden Gem</div>
+        <div class="hidden-body">
+          <span class="blog-cat">Garden</span>
+          <h3 class="playfair">Sims Park, Coonoor</h3>
+          <p>Just 19km from Ooty, this terraced hillside garden is quieter and more beautiful than its Ooty counterparts. Go on a weekday morning for a near-private experience.</p>
+        </div>
+      </div>
+      <div class="hidden-card">
+        <div class="hidden-img"><img src="tea.jpg" alt="Longwood Shola"></div>
+        <div class="secret-badge">Hidden Gem</div>
+        <div class="hidden-body">
+          <span class="blog-cat">Forest</span>
+          <h3 class="playfair">Longwood Shola Forest</h3>
+          <p>An ancient montane cloud forest at the edge of Ooty town. In the early morning it feels like stepping into another world — moss-covered trees, thick ferns, and complete silence.</p>
+        </div>
+      </div>
+      <div class="hidden-card">
+        <div class="hidden-img"><img src="ooty1.jpg" alt="Kandal Cross"></div>
+        <div class="secret-badge">Hidden Gem</div>
+        <div class="hidden-body">
+          <span class="blog-cat">Heritage</span>
+          <h3 class="playfair">Kandal Cross Viewpoint</h3>
+          <p>A hilltop cross offering the best 360° panoramic view of Ooty town that almost no tourist knows about. Perfect for a quiet sunset without the Doddabetta crowds.</p>
+        </div>
+      </div>
+      <div class="hidden-card">
+        <div class="hidden-img"><img src="ooty3.jpg" alt="Kalhatti Falls"></div>
+        <div class="secret-badge">Hidden Gem</div>
+        <div class="hidden-body">
+          <span class="blog-cat">Waterfall</span>
+          <h3 class="playfair">Kalhatti Falls Trail</h3>
+          <p>A 13km trek from Ooty leads to a stunning 100-foot waterfall hidden in dense forest. Most visitors only see it from roadside — walk all the way down for the real experience.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEKEND GETAWAY -->
+    <div class="blog-section-label" id="weekend-getaway">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="8 6 12 2 16 6"/></svg> Why Ooty is the Perfect Weekend Getaway</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="weekend-banner">
+      <div>
+        <div class="section-badge" style="background:rgba(255,255,255,0.2);color:#c8f0d8;margin-bottom:0.8rem;">Weekend Special</div>
+        <h2 class="playfair">Escape the City in Under 6 Hours</h2>
+        <p>Just 5–6 hours from Bangalore, Chennai, or Coimbatore, Ooty is South India's most accessible hill escape. A Friday evening drive up the winding ghats means waking on Saturday morning to cool air, misty valleys, and a steaming cup of Nilgiri tea — a world away from city life, with none of the long-haul travel.</p>
+        <div class="weekend-pills">
+          <span class="weekend-pill">5–6 hrs from Bangalore</span>
+          <span class="weekend-pill">1.5 hrs from Coimbatore Airport</span>
+          <span class="weekend-pill">15–22°C year-round</span>
+          <span class="weekend-pill">Stay from ₹1,200/night</span>
+          <span class="weekend-pill">No entry permits needed</span>
+        </div>
+      </div>
+      <div class="weekend-cta">
+        <a href="booking.html" class="btn-solid-white">Plan My Weekend <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+
+    <!-- MORE ARTICLES -->
+    <div class="blog-section-label" id="more-blogs">
+      <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg> More from Our Blog</span></h2>
+      <div class="line"></div>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img-wrap"><img src="tea.jpg" alt="Nilgiri Tea"></div>
+        <div class="blog-card-body">
+          <span class="blog-cat">Culture</span>
+          <h3 class="playfair">From Bush to Cup: The Art of Nilgiri Tea</h3>
+          <p>We spent two days at a century-old estate near Coonoor. The answer to why Nilgiri tea commands global premiums lies in altitude, mist, and time.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap"><img src="ooty5.png" alt="Trails"></div>
+        <div class="blog-card-body">
+          <span class="blog-cat">Nature</span>
+          <h3 class="playfair">5 Hidden Trails in the Nilgiris Most Tourists Never Find</h3>
+          <p>Beyond the well-trodden tourist path lies a wilder Ooty — ancient shola forests, secret waterfalls, and meadows carpeted in kurunji flowers.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap"><img src="ooty2.jpg" alt="Ooty Itinerary"></div>
+        <div class="blog-card-body">
+          <span class="blog-cat">Travel Tips</span>
+          <h3 class="playfair">The Ultimate 3-Day Ooty Itinerary (Local's Edition)</h3>
+          <p>Ditch the generic tourist map. This is the itinerary we'd give our own family — hour by hour, with real restaurant picks and the right visiting order.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap"><img src="nili.jpg" alt="Wildlife"></div>
+        <div class="blog-card-body">
+          <span class="blog-cat">Wildlife</span>
+          <h3 class="playfair">Mudumalai Safari: Maximise Your Tiger Sighting Chances</h3>
+          <p>With ~50 tigers in the reserve, sightings aren't guaranteed — but with the right timing, zone, and a knowledgeable guide, your odds improve dramatically.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap"><img src="ooty1.jpg" alt="Flowers"></div>
+        <div class="blog-card-body">
+          <span class="blog-cat">Seasonal</span>
+          <h3 class="playfair">When is the Best Time to Visit Ooty? Month-by-Month</h3>
+          <p>Each season paints the Nilgiris differently — from May flower festivals to ethereal December mist. We break down what to expect every month.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap"><img src="ooty3.jpg" alt="Coonoor"></div>
+        <div class="blog-card-body">
+          <span class="blog-cat">Nearby</span>
+          <h3 class="playfair">Coonoor: Why Ooty's Quieter Neighbour Deserves a Day Trip</h3>
+          <p>Just 19km away, Coonoor offers the same Nilgiri charm with half the crowds. Lamb's Rock, Sim's Park, and the best Nilgiri Orange tea you'll ever taste.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ═══ AUTHOR PROFILE CARDS ═══ -->
+    <div class="authors-section">
+      <div class="blog-section-label">
+        <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Meet Our Travel Writers
+        </span></h2>
+        <div class="line"></div>
+      </div>
+      <div class="authors-grid">
+        <div class="author-card"><div class="author-avatar">R</div><div class="author-name">Ravi Kumar</div><div class="author-role">Adventure Specialist</div><div class="author-bio">Born in Ooty, Ravi has trekked every trail in the Nilgiris. He specialises in off-the-beaten-path adventures and wildlife spotting.</div><div class="author-stats"><div class="author-stat"><div class="val">48</div><div class="lbl">Articles</div></div><div class="author-stat"><div class="val">12yr</div><div class="lbl">Experience</div></div></div></div>
+        <div class="author-card"><div class="author-avatar" style="background:linear-gradient(135deg,#c8a84b,#e8c96a);">P</div><div class="author-name">Priya Sundar</div><div class="author-role">Cultural Writer</div><div class="author-bio">Priya covers food, culture, and local heritage. Her series on Toda tribal traditions has been featured in travel magazines across India.</div><div class="author-stats"><div class="author-stat"><div class="val">35</div><div class="lbl">Articles</div></div><div class="author-stat"><div class="val">8yr</div><div class="lbl">Experience</div></div></div></div>
+        <div class="author-card"><div class="author-avatar" style="background:linear-gradient(135deg,#1a5230,#2d7a4f);">A</div><div class="author-name">Arun Selvam</div><div class="author-role">Photography Guide</div><div class="author-bio">Arun's landscape photography has appeared in National Geographic India. He leads sunrise hikes and knows every misty viewpoint in the hills.</div><div class="author-stats"><div class="author-stat"><div class="val">27</div><div class="lbl">Articles</div></div><div class="author-stat"><div class="val">6yr</div><div class="lbl">Experience</div></div></div></div>
+        <div class="author-card"><div class="author-avatar" style="background:linear-gradient(135deg,#5a3e2b,#8b6340);">M</div><div class="author-name">Meena Raj</div><div class="author-role">Family Travel Expert</div><div class="author-bio">Mother of two and Ooty local, Meena writes practical guides for families — with insider tips no travel agency will tell you.</div><div class="author-stats"><div class="author-stat"><div class="val">31</div><div class="lbl">Articles</div></div><div class="author-stat"><div class="val">5yr</div><div class="lbl">Experience</div></div></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ TRAVEL MAP SECTION ═══ -->
+    <div class="map-section">
+      <div class="blog-section-label">
+        <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          Explore Ooty on the Map
+        </span></h2>
+        <div class="line"></div>
+      </div>
+      <div class="map-container">
+        <div class="map-header"><h3 class="playfair">Top Destinations in the Nilgiris</h3><p>Hover over the pins to discover key attractions and travel distances from Ooty town</p></div>
+        <div class="map-canvas">
+          <svg viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs><radialGradient id="hg" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#6aaa74" stop-opacity="0.4"/><stop offset="100%" stop-color="#3d7a52" stop-opacity="0.1"/></radialGradient></defs>
+            <ellipse cx="300" cy="180" rx="250" ry="150" fill="url(#hg)"/>
+            <ellipse cx="800" cy="200" rx="300" ry="180" fill="url(#hg)"/>
+            <ellipse cx="600" cy="300" rx="200" ry="100" fill="url(#hg)" opacity="0.5"/>
+            <path d="M100,350 Q350,280 600,240 Q850,200 1100,280" stroke="rgba(255,255,255,0.4)" stroke-width="3" fill="none" stroke-dasharray="10,6"/>
+            <path d="M600,240 Q620,150 640,60" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" stroke-dasharray="8,5"/>
+            <path d="M600,240 Q750,320 900,360" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none" stroke-dasharray="8,5"/>
+            <ellipse cx="480" cy="300" rx="60" ry="30" fill="rgba(100,180,220,0.45)" stroke="rgba(100,180,220,0.6)" stroke-width="1.5"/>
+            <ellipse cx="700" cy="330" rx="40" ry="20" fill="rgba(100,180,220,0.35)"/>
+          </svg>
+          <div class="map-pin featured" style="left:50%;top:57%"><div class="pin-label">🏔️ Ooty Town — Centre</div><div class="pin-dot"></div></div>
+          <div class="map-pin" style="left:55%;top:20%"><div class="pin-label">⛰️ Doddabetta — 8km N</div><div class="pin-dot"></div></div>
+          <div class="map-pin" style="left:38%;top:72%"><div class="pin-label">🚣 Ooty Lake</div><div class="pin-dot"></div></div>
+          <div class="map-pin" style="left:72%;top:78%"><div class="pin-label">🌿 Coonoor — 19km</div><div class="pin-dot"></div></div>
+          <div class="map-pin" style="left:22%;top:45%"><div class="pin-label">💧 Pykara Falls — 21km</div><div class="pin-dot"></div></div>
+          <div class="map-pin" style="left:82%;top:38%"><div class="pin-label">🏕️ Avalanche Valley — 28km</div><div class="pin-dot"></div></div>
+          <div class="map-pin" style="left:12%;top:78%"><div class="pin-label">🐘 Mudumalai — 67km</div><div class="pin-dot"></div></div>
+        </div>
+        <div class="map-legend">
+          <div class="map-legend-item"><div class="legend-dot" style="background:#c8a84b;"></div> Ooty Town</div>
+          <div class="map-legend-item"><div class="legend-dot" style="background:#2d7a4f;"></div> Key Attractions</div>
+          <div class="map-legend-item"><div class="legend-dot" style="background:rgba(100,180,220,0.8);"></div> Lakes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ QUOTE SECTION ═══ -->
+    <div class="quote-section">
+      <div class="quote-inner">
+        <div class="quote-stars">★ ★ ★ ★ ★</div>
+        <div class="quote-text" id="quoteText">"The Nilgiris don't just change your scenery — they change your pace. By day two in Ooty, you forget what a deadline feels like."</div>
+        <div class="quote-author">
+          <div class="quote-avatar" id="quoteAvatar">S</div>
+          <div class="quote-author-info"><div class="name" id="quoteName">Siddharth Rao</div><div class="loc" id="quoteLoc">📍 Bangalore → Ooty, March 2025</div></div>
+        </div>
+        <div class="quote-dots">
+          <div class="quote-dot active" onclick="showQuote(0)"></div>
+          <div class="quote-dot" onclick="showQuote(1)"></div>
+          <div class="quote-dot" onclick="showQuote(2)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ INSTAGRAM PHOTO GRID ═══ -->
+    <div class="insta-section">
+      <div class="blog-section-label">
+        <h2 class="playfair"><span style="display:inline-flex;align-items:center;gap:8px">
+          Captured in Ooty
+        </span></h2>
+        <div class="line"></div>
+      </div>
+      <div class="insta-header">
+      </div>
+      <div class="insta-grid">
+        <div class="insta-item"><img src="ooty1.jpg" alt="Botanical Garden"><div class="insta-overlay"><span>🌿</span><span>#NilgiriLife</span></div></div>
+        <div class="insta-item"><img src="ooty2.jpg" alt="Ooty Lake"><div class="insta-overlay"><span>🚣</span><span>#OotyLake</span></div></div>
+        <div class="insta-item"><img src="ooty3.jpg" alt="Toy Train"><div class="insta-overlay"><span>🚂</span><span>#ToyTrain</span></div></div>
+        <div class="insta-item"><img src="tea.jpg" alt="Tea Gardens"><div class="insta-overlay"><span>☕</span><span>#NilgiriTea</span></div></div>
+        <div class="insta-item"><img src="ooty5.png" alt="Doddabetta"><div class="insta-overlay"><span>⛰️</span><span>#Doddabetta</span></div></div>
+        <div class="insta-item"><img src="nili.jpg" alt="Wildlife"><div class="insta-overlay"><span>🐘</span><span>#Mudumalai</span></div></div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="section-badge" style="background:rgba(255,255,255,0.2);color:#c8f0d8;">Stay Updated</div>
+    <h2 class="playfair">Get Nilgiri Stories in Your Inbox</h2>
+    <p>Subscribe for seasonal travel guides, exclusive offers, and insider tips from our local experts — delivered monthly.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address">
+      <button type="button">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer-wave">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+    <path fill="#0e2d1c" d="M0,32 C240,64 480,0 720,28 C960,56 1200,8 1440,32 L1440,64 L0,64 Z"/>
+  </svg>
+</div>
+<footer>
+  <!-- Background mountain layers -->
+  <div class="ft-mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:220px">
+      <path fill="#092013" d="M0,180 L120,120 L240,160 L360,90 L480,140 L600,80 L720,130 L840,70 L960,120 L1080,60 L1200,110 L1320,50 L1440,100 L1440,220 L0,220 Z" opacity="0.6"/>
+      <path fill="#071810" d="M0,200 L160,150 L320,180 L480,130 L640,170 L800,120 L960,160 L1120,110 L1280,150 L1440,120 L1440,220 L0,220 Z" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- ── Brand ── -->
+      <div class="ft-brand">
+        <div class="ft-brand-name playfair">OotyNext Travels</div>
+        <div class="ft-gold-bar"></div>
+        <p>Bespoke journeys through the Nilgiris — creating unforgettable memories where mist meets mountain.</p>
+        <span class="ft-badge">Launching Soon Online</span>
+      </div>
+
+      <!-- ── Quick Links ── -->
+      <div class="ft-col ft-links">
+        <h5>Quick Links</h5>
+        <div class="ft-gold-bar"></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+
+      <!-- ── Contact ── -->
+      <div class="ft-col">
+        <h5>Contact Info</h5>
+        <div class="ft-gold-bar"></div>
+        <ul>
+          <li>
+            <a href="#">
+              <span class="ft-icon loc">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              Charing Cross, Ooty, Tamil Nadu
+            </a>
+          </li>
+          <li>
+            <a href="tel:+919159156030">
+              <span class="ft-icon tel">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              +91 9159156030
+            </a>
+          </li>
+          <li>
+            <a href="/cdn-cgi/l/email-protection#8cfff9e6ede5bdbfbeb5ccebe1ede5e0a2efe3e1">
+              <span class="ft-icon eml">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <span class="__cf_email__" data-cfemail="e89b9d828981d9dbdad1a88f85898184c68b8785"><span class="__cf_email__" data-cfemail="8cfff9e6ede5bdbfbeb5ccebe1ede5e0a2efe3e1">sujai1329@gmail.com</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <div class="footer-bottom">
+      <span>© 2026 OotyNext Travels. All rights reserved.</span>
+    </div>
+  </div><!-- /footer-inner -->
+</footer>
+
+
+
+
+<!-- ═══ FLOATING SHARE BUTTONS ═══ -->
+<div class="floating-share">
+  <button class="share-btn share-fb" data-label="Facebook" onclick="shareOn('facebook')" aria-label="Share on Facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </button>
+  <button class="share-btn share-tw" data-label="Twitter / X" onclick="shareOn('twitter')" aria-label="Share on Twitter">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </button>
+  <button class="share-btn share-wa" data-label="WhatsApp" onclick="shareOn('whatsapp')" aria-label="Share on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.989.574 3.842 1.561 5.414L2 22l4.741-1.532A9.966 9.966 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
+  </button>
+  <button class="share-btn share-ln" data-label="LinkedIn" onclick="shareOn('linkedin')" aria-label="Share on LinkedIn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+  </button>
+  <button class="share-btn share-cp" data-label="Copy Link" onclick="copyLink(this)" aria-label="Copy link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+  </button>
+</div>
+
+<script>
+/* ── Reading Progress Bar ── */
+(function() {
+  var bar = document.getElementById('reading-progress');
+  if (!bar) return;
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var pct = docH > 0 ? (scrollTop / docH) * 100 : 0;
+    bar.style.width = Math.min(pct, 100) + '%';
+  }, { passive: true });
+})();
+
+/* ── Blog Search ── */
+function fillSearch(text) {
+  var inp = document.getElementById('blogSearchInput');
+  if (inp) { inp.value = text; inp.focus(); }
+}
+function handleSearch() {
+  var v = (document.getElementById('blogSearchInput') || {}).value || '';
+  if (v.trim()) alert('Searching for: "' + v + '"\n\n(Connect this to your search backend!)');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'blogSearchInput') handleSearch();
+});
+
+/* ── Quote Rotator ── */
+var quotes = [
+  { text: '"The Nilgiris don\'t just change your scenery — they change your pace. By day two in Ooty, you forget what a deadline feels like."', name: 'Siddharth Rao', loc: '📍 Bangalore → Ooty, March 2025', init: 'S' },
+  { text: '"We\'ve travelled across India, but nothing prepared us for waking up in Ooty to silence, mist, and a steaming cup of Nilgiri tea."', name: 'Ananya & Rohan', loc: '📍 Chennai → Ooty, December 2024', init: 'A' },
+  { text: '"The toy train alone is worth the trip. Every single window seat is a painting. We rode it three times."', name: 'Dr. Karthik Menon', loc: '📍 Kochi → Ooty, October 2024', init: 'K' }
+];
+var currentQ = 0;
+function showQuote(idx) {
+  var q = quotes[idx];
+  var el = document.getElementById('quoteText');
+  var n = document.getElementById('quoteName');
+  var l = document.getElementById('quoteLoc');
+  var a = document.getElementById('quoteAvatar');
+  if (!el) return;
+  el.style.opacity = '0';
+  setTimeout(function() {
+    el.textContent = q.text;
+    if (n) n.textContent = q.name;
+    if (l) l.textContent = q.loc;
+    if (a) a.textContent = q.init;
+    el.style.opacity = '1';
+  }, 300);
+  el.style.transition = 'opacity 0.3s';
+  document.querySelectorAll('.quote-dot').forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+  currentQ = idx;
+}
+setInterval(function() { showQuote((currentQ + 1) % quotes.length); }, 5000);
+
+/* ── Floating Share ── */
+function shareOn(platform) {
+  var url = encodeURIComponent(window.location.href);
+  var title = encodeURIComponent(document.title);
+  var links = {
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+    twitter: 'https://twitter.com/intent/tweet?url=' + url + '&text=' + title,
+    whatsapp: 'https://wa.me/?text=' + title + ' ' + url,
+    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + url
+  };
+  if (links[platform]) window.open(links[platform], '_blank', 'width=600,height=400');
+}
+function copyLink(btn) {
+  navigator.clipboard.writeText(window.location.href).then(function() {
+    btn.classList.add('share-copy-success');
+    btn.setAttribute('data-label', 'Copied!');
+    setTimeout(function() {
+      btn.classList.remove('share-copy-success');
+      btn.setAttribute('data-label', 'Copy Link');
+    }, 2000);
+  });
+}
+
+/* ── Planner Submit ── */
+function submitPlanner(btn) {
+  btn.textContent = '✓ Request Sent! We\'ll contact you soon.';
+  btn.style.background = '#16a34a';
+  btn.disabled = true;
+  setTimeout(function() {
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><
+</script>
+<script>
+/* ── NAV & HAMBURGER ── */
+(function () {
+  var btn  = document.getElementById('hamburger');
+  var menu = document.getElementById('navMenu');
+
+  if (btn && menu) {
+    btn.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+  }
+
+  if (menu) {
+    menu.querySelectorAll('a:not(.nav-dropdown-toggle):not(.dropdown-item)').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.remove('open');
+        if (btn) btn.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  var dropdown = document.querySelector('.nav-dropdown');
+  if (dropdown) {
+    var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+    var hoverTimer;
+
+    /* Desktop hover */
+    dropdown.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); dropdown.classList.add('open'); });
+    dropdown.addEventListener('mouseleave', function () { hoverTimer = setTimeout(function () { dropdown.classList.remove('open'); }, 180); });
+
+    /* Click toggle (mobile + desktop) */
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+    }
+    document.addEventListener('click', function (e) { if (!dropdown.contains(e.target)) dropdown.classList.remove('open'); });
+  }
+
+  /* Smooth scroll for same-page anchors */
+  document.querySelectorAll('.dropdown-item[href*="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      if (!href.includes('#')) return;
+      var hash = href.split('#')[1];
+      var target = hash ? document.getElementById(hash) : null;
+      if (!target) return;
+      e.preventDefault();
+      if (menu) { menu.classList.remove('open'); if (btn) btn.classList.remove('active'); document.body.style.overflow = ''; }
+      if (dropdown) dropdown.classList.remove('open');
+      var headerH = document.querySelector('header') ? document.querySelector('header').offsetHeight : 80;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - headerH, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

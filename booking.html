@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Journey — OotyNext Travels</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── PRICING TABLE ── */
+    .pricing-section { padding:6rem 3rem; background:var(--bg-section); }
+    .pricing-grid { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .price-card {
+      background:var(--bg-card); border-radius:24px; padding:2.5rem 2rem;
+      box-shadow:0 4px 24px var(--shadow); position:relative; transition:transform 0.35s;
+      border:2px solid transparent;
+    }
+    .price-card.featured { border-color:var(--primary); background:linear-gradient(165deg,#e8f5ed 0%,#fff 100%); transform:scale(1.04); }
+    .price-card:not(.featured):hover { transform:translateY(-8px); }
+    .price-card.featured:hover { transform:scale(1.04) translateY(-8px); }
+    .popular-badge {
+      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+      background:var(--gold); color:#fff; font-size:0.72rem; letter-spacing:2px;
+      text-transform:uppercase; padding:5px 18px; border-radius:20px; font-weight:700; white-space:nowrap;
+    }
+    .price-pkg { font-size:0.72rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--primary); font-weight:700; margin-bottom:0.8rem; }
+    .price-name { font-size:1.5rem; margin-bottom:1.5rem; }
+    .price-amount { display:flex; align-items:baseline; gap:4px; margin-bottom:0.4rem; }
+    .price-amount .currency { font-size:1.1rem; color:var(--primary); font-weight:600; }
+    .price-amount .amount { font-family:'Playfair Display',serif; font-size:3rem; font-weight:800; color:var(--primary-dark); }
+    .price-amount .per { font-size:0.82rem; color:var(--text-muted); }
+    .price-note { font-size:0.8rem; color:var(--text-muted); margin-bottom:1.5rem; }
+    .price-separator { height:1px; background:var(--border); margin:1.5rem 0; }
+    .price-includes { font-size:0.75rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1rem; }
+    .price-features { list-style:none; margin-bottom:2rem; }
+    .price-features li { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--bg-alt); font-size:0.88rem; color:var(--text-body); }
+    .price-features li:last-child { border-bottom:none; }
+    .check { color:var(--primary); font-size:1rem; flex-shrink:0; margin-top:1px; }
+    .cross { color:#ddd; font-size:1rem; flex-shrink:0; margin-top:1px; }
+    .price-cta { width:100%; padding:14px; border-radius:50px; font-size:0.95rem; font-weight:600; cursor:pointer; transition:all 0.3s; font-family:'DM Sans',sans-serif; }
+    .price-cta.outline { background:transparent; color:var(--primary); border:2px solid var(--primary); }
+    .price-cta.outline:hover { background:var(--primary); color:#fff; }
+    .price-cta.solid { background:var(--primary); color:#fff; border:none; }
+    .price-cta.solid:hover { background:var(--primary-dark); }
+
+    /* ── COMPARISON TABLE ── */
+    .compare-section { padding:5rem 3rem; background:var(--bg-main); }
+    .compare-wrap { max-width:1000px; margin:0 auto; overflow-x:auto; }
+    .compare-table { width:100%; border-collapse:collapse; }
+    .compare-table th, .compare-table td { padding:14px 20px; text-align:center; border-bottom:1px solid var(--border); font-size:0.9rem; }
+    .compare-table th { background:var(--primary); color:#fff; font-weight:600; }
+    .compare-table th:first-child { text-align:left; }
+    .compare-table td:first-child { text-align:left; color:var(--text-dark); font-weight:500; }
+    .compare-table tr:nth-child(even) td { background:var(--bg-section); }
+    .compare-table tr:hover td { background:var(--accent2); }
+    .compare-table .yes { color:var(--primary); font-size:1.2rem; }
+    .compare-table .no { color:#ccc; font-size:1.2rem; }
+    .compare-table .highlight-col { background:rgba(45,122,79,0.07) !important; }
+
+    /* ── BOOKING FORM ── */
+    .booking-section { padding:6rem 3rem; background:var(--bg-alt); }
+    .booking-wrap { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1.4fr; gap:5rem; align-items:start; }
+    .booking-info h2 { font-size:2.4rem; margin-bottom:1.2rem; }
+    .booking-info p { color:var(--text-muted); line-height:1.9; margin-bottom:1.5rem; }
+    .booking-steps { list-style:none; }
+    .step { display:flex; gap:1rem; margin-bottom:1.5rem; align-items:flex-start; }
+    .step-num {
+      width:40px; height:40px; border-radius:50%; background:var(--primary); color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:0.9rem; flex-shrink:0;
+    }
+    .step-text h4 { font-size:1rem; margin-bottom:0.3rem; }
+    .step-text p { font-size:0.88rem; color:var(--text-muted); }
+
+    .booking-form { background:var(--bg-card); border-radius:24px; padding:2.5rem; box-shadow:0 8px 32px var(--shadow); }
+    .booking-form h3 { font-size:1.5rem; margin-bottom:1.5rem; }
+    .form-group { margin-bottom:1.4rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-label { display:block; font-size:0.83rem; font-weight:600; color:var(--text-dark); margin-bottom:5px; letter-spacing:0.4px; }
+    .form-input, .form-textarea, .form-select {
+      width:100%; padding:12px 16px; border-radius:12px;
+      border:1.5px solid var(--border); background:var(--bg-section);
+      color:var(--text-dark); font-family:'DM Sans',sans-serif; font-size:0.93rem;
+      transition:border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(45,122,79,0.12);
+    }
+    .form-textarea { height:100px; resize:vertical; }
+    .price-estimate {
+      background:var(--bg-section); border-radius:14px; padding:1.4rem;
+      border-left:4px solid var(--primary); margin-bottom:1.5rem;
+    }
+    .price-estimate p { font-size:0.85rem; color:var(--text-muted); margin-bottom:4px; }
+    .price-estimate .est-amount { font-family:'Playfair Display',serif; font-size:2rem; font-weight:800; color:var(--primary-dark); }
+    .submit-btn {
+      width:100%; padding:15px; background:var(--primary); color:#fff;
+      border:none; border-radius:50px; font-size:1rem; font-weight:600;
+      cursor:pointer; transition:all 0.3s; font-family:'DM Sans',sans-serif;
+    }
+    .submit-btn:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 10px 28px var(--shadow-lg); }
+
+    /* ── FAQ ── */
+    .faq-section { padding:6rem 3rem; background:var(--bg-section); }
+    .faq-wrap { max-width:860px; margin:0 auto; }
+    .faq-item { border-radius:14px; background:var(--bg-card); margin-bottom:1rem; overflow:hidden; box-shadow:0 2px 10px var(--shadow); }
+    .faq-q {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1.4rem 1.8rem; cursor:pointer;
+      font-weight:600; font-size:0.95rem; color:var(--text-dark);
+      transition:background 0.3s;
+    }
+    .faq-q:hover { background:var(--bg-section); }
+    .faq-q.open { background:var(--bg-alt); }
+    .faq-icon { font-size:1.2rem; transition:transform 0.3s; color:var(--primary); }
+    .faq-q.open .faq-icon { transform:rotate(45deg); }
+    .faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.3s; padding:0 1.8rem; }
+    .faq-a.open { max-height:300px; padding:0 1.8rem 1.4rem; }
+    .faq-a p { font-size:0.9rem; color:var(--text-muted); line-height:1.8; }
+
+    @media(max-width:1024px){
+      .pricing-grid{grid-template-columns:1fr;} .price-card.featured{transform:scale(1);}
+      .booking-wrap{grid-template-columns:1fr;gap:3rem;}
+    }
+    @media(max-width:768px){
+      .pricing-section,.compare-section,.booking-section,.faq-section{padding:4rem 1.5rem;}
+      .form-row{grid-template-columns:1fr;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div><div class="logo-text">Ooty Next Travels</div><div class="logo-tagline">Your Next Great Escape</div></div>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <nav><ul id="navMenu">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+      <li><a href="attractions.html">Attractions</a></li>
+      <li class="nav-dropdown">
+        <a href="blog.html" class="nav-dropdown-toggle ">
+          Blog
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chevron-icon"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="blog.html#editors-pick" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Editor's Pick
+          </a></li>
+          <li><a href="blog.html#top10" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+            Top 10 Places in Ooty
+          </a></li>
+          <li><a href="blog.html#toy-train" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/></svg>
+            Nilgiri Toy Train
+          </a></li>
+          <li><a href="blog.html#best-time" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Best Time to Visit
+          </a></li>
+          <li><a href="blog.html#travel-guide" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            First-Time Visitor Guide
+          </a></li>
+          <li><a href="blog.html#hidden-places" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            Hidden Places
+          </a></li>
+          <li><a href="blog.html#weekend-getaway" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg>
+            Weekend Getaway
+          </a></li>
+          <li><a href="blog.html#more-blogs" class="dropdown-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+            More Articles
+          </a></li>
+        </ul>
+      </li>
+      <li><a href="booking.html" class="cta-nav active">Book Now</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<section class="page-hero" style="background:linear-gradient(135deg,rgba(20,60,35,0.88) 0%,rgba(45,122,79,0.7) 100%), url('ooty_land.jpg') center/cover;">
+  <div class="page-hero-content">
+    <div class="badge">Start Planning</div>
+    <h1 class="playfair">Book Your Ooty<br>Adventure Today</h1>
+    <p>Choose a package, customise your itinerary, and let our local experts take care of the rest. Transparent pricing, no hidden fees.</p>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="pricing-section">
+  <div class="section-header">
+    <div class="section-badge">Tour Packages</div>
+    <h2 class="section-title playfair">Choose Your Perfect Package</h2>
+    <p class="section-desc">Every package can be fully customised to your preferences</p>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="price-card">
+      <div class="price-pkg">Day Trip</div>
+      <h3 class="price-name playfair">Explorer</h3>
+      <div class="price-amount"><span class="currency">₹</span><span class="amount">2,499</span><span class="per">/ person</span></div>
+      <p class="price-note">Min 2 persons • Shared vehicle</p>
+      <div class="price-separator"></div>
+      <div class="price-includes">What's Included</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>AC Vehicle with Driver</li>
+        <li><span class="check">✓</span>6 Key Attraction Visits</li>
+        <li><span class="check">✓</span>Botanical Gardens Entry</li>
+        <li><span class="check">✓</span>Doddabetta Peak Visit</li>
+        <li><span class="check">✓</span>Tea Estate Walk</li>
+        <li><span class="check">✓</span>Lunch at Local Restaurant</li>
+        <li><span class="cross">✗</span>Hotel Accommodation</li>
+        <li><span class="cross">✗</span>Private Tea Tasting</li>
+        <li><span class="cross">✗</span>Sunrise Trek</li>
+        <li><span class="cross">✗</span>Heritage Bungalow</li>
+      </ul>
+      <button class="price-cta outline" onclick="selectPackage('Explorer')">Book Explorer</button>
+    </div>
+
+    <div class="price-card featured">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="price-pkg">2 Nights / 3 Days</div>
+      <h3 class="price-name playfair">Nilgiri Classic</h3>
+      <div class="price-amount"><span class="currency">₹</span><span class="amount">7,999</span><span class="per">/ person</span></div>
+      <p class="price-note">Min 2 persons • Includes accommodation</p>
+      <div class="price-separator"></div>
+      <div class="price-includes">What's Included</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>Luxury AC SUV</li>
+        <li><span class="check">✓</span>All Attraction Entries</li>
+        <li><span class="check">✓</span>3-Star Hotel (2 nights)</li>
+        <li><span class="check">✓</span>Daily Breakfast & Dinner</li>
+        <li><span class="check">✓</span>Private Tea Estate Tour</li>
+        <li><span class="check">✓</span>Doddabetta Sunrise Trek</li>
+        <li><span class="check">✓</span>Nilgiri Railway Ride</li>
+        <li><span class="check">✓</span>Local Guide (2 days)</li>
+        <li><span class="cross">✗</span>Heritage Bungalow</li>
+        <li><span class="cross">✗</span>Private Butler</li>
+      </ul>
+      <button class="price-cta solid" onclick="selectPackage('Nilgiri Classic')">Book Classic</button>
+    </div>
+
+    <div class="price-card">
+      <div class="price-pkg">4 Nights / 5 Days</div>
+      <h3 class="price-name playfair">Luxury Escape</h3>
+      <div class="price-amount"><span class="currency">₹</span><span class="amount">18,999</span><span class="per">/ person</span></div>
+      <p class="price-note">Min 2 persons • Full luxury experience</p>
+      <div class="price-separator"></div>
+      <div class="price-includes">What's Included</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span>Premium Luxury SUV</li>
+        <li><span class="check">✓</span>Heritage Bungalow Stay</li>
+        <li><span class="check">✓</span>All Meals Included</li>
+        <li><span class="check">✓</span>Private Estate Access</li>
+        <li><span class="check">✓</span>Exclusive Hidden Trails</li>
+        <li><span class="check">✓</span>First-Class Train Ride</li>
+        <li><span class="check">✓</span>Gourmet Picnic Baskets</li>
+        <li><span class="check">✓</span>Personal Butler Service</li>
+        <li><span class="check">✓</span>Mudumalai Safari</li>
+        <li><span class="check">✓</span>Wellness & Spa Session</li>
+      </ul>
+      <button class="price-cta outline" onclick="selectPackage('Luxury Escape')">Book Luxury</button>
+    </div>
+
+  </div>
+  <p style="text-align:center;color:var(--text-muted);margin-top:2.5rem;font-size:0.9rem;">
+    Group of 8+? <a href="#booking-form" style="color:var(--primary);font-weight:600;">Request a group quote</a> for special rates.
+  </p>
+</section>
+
+<!-- ═══ COMPARISON TABLE ═══ -->
+<section class="compare-section">
+  <div class="section-header">
+    <div class="section-badge">Compare Plans</div>
+    <h2 class="section-title playfair">Package Comparison</h2>
+  </div>
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Explorer</th>
+          <th style="background:var(--primary-dark)">Nilgiri Classic ⭐</th>
+          <th>Luxury Escape</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Duration</td><td>1 Day</td><td class="highlight-col">3 Days / 2 Nights</td><td>5 Days / 4 Nights</td></tr>
+        <tr><td>Vehicle</td><td>Shared AC Car</td><td class="highlight-col">Luxury SUV</td><td>Premium Luxury SUV</td></tr>
+        <tr><td>Accommodation</td><td class="no">✗</td><td class="highlight-col">3-Star Hotel</td><td>Heritage Bungalow</td></tr>
+        <tr><td>Meals</td><td>Lunch Only</td><td class="highlight-col">Breakfast + Dinner</td><td>All Meals</td></tr>
+        <tr><td>Tea Estate Private Tour</td><td class="no">✗</td><td class="highlight-col yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Nilgiri Mountain Railway</td><td class="no">✗</td><td class="highlight-col yes">✓</td><td>1st Class</td></tr>
+        <tr><td>Doddabetta Sunrise Trek</td><td class="no">✗</td><td class="highlight-col yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Mudumalai Safari</td><td class="no">✗</td><td class="highlight-col no">✗</td><td class="yes">✓</td></tr>
+        <tr><td>Personal Butler</td><td class="no">✗</td><td class="highlight-col no">✗</td><td class="yes">✓</td></tr>
+        <tr><td>Gourmet Picnic</td><td class="no">✗</td><td class="highlight-col no">✗</td><td class="yes">✓</td></tr>
+        <tr>
+          <td><strong>Price per person</strong></td>
+          <td><strong>₹2,499</strong></td>
+          <td class="highlight-col"><strong>₹7,999</strong></td>
+          <td><strong>₹18,999</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ BOOKING FORM ═══ -->
+<section class="booking-section" id="booking-form">
+  <div class="booking-wrap">
+    <div class="booking-info">
+      <div class="section-badge">Easy Booking</div>
+      <h2 class="playfair">Book in 3 Simple Steps</h2>
+      <p>Fill in your details and we'll confirm your booking within 2 hours with a personalised itinerary and payment link.</p>
+      <ul class="booking-steps">
+        <li class="step"><div class="step-num">1</div><div class="step-text"><h4>Submit Your Request</h4><p>Fill in the form with your travel dates, group size, and package preference.</p></div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-text"><h4>We Confirm & Customise</h4><p>Our team reviews your request and sends a personalised itinerary within 2 hours.</p></div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-text"><h4>Pay & Pack Your Bags</h4><p>Confirm with a 30% advance. Balance on arrival. Zero hassle, full peace of mind.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="booking-form">
+      <h3 class="playfair">Booking Enquiry</h3>
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name *</label>
+            <input type="text" id="fName" class="form-input" placeholder="First name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <input type="text" class="form-input" placeholder="Last name" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number *</label>
+            <input type="tel" class="form-input" placeholder="+91 00000 00000" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Check-in Date *</label>
+            <input type="date" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number of Guests *</label>
+            <select class="form-select" required>
+              <option value="">Select</option>
+              <option>2 guests</option><option>3 guests</option><option>4 guests</option>
+              <option>5 guests</option><option>6 guests</option><option>7+ guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Package *</label>
+          <select class="form-select" id="packageSelect" onchange="updateEstimate()" required>
+            <option value="">Select a package</option>
+            <option value="2499">Explorer – Day Trip (₹2,499/person)</option>
+            <option value="7999">Nilgiri Classic – 3 Days (₹7,999/person)</option>
+            <option value="18999">Luxury Escape – 5 Days (₹18,999/person)</option>
+            <option value="0">Custom Itinerary (let's discuss)</option>
+          </select>
+        </div>
+        <div class="price-estimate" id="priceEstimate" style="display:none;">
+          <p>Estimated total (2 guests)</p>
+          <div class="est-amount" id="estAmount">₹0</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special Requests</label>
+          <textarea class="form-textarea" placeholder="Any dietary requirements, accessibility needs, or special occasions..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Booking Request <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section">
+  <div class="section-header">
+    <div class="section-badge">FAQ</div>
+    <h2 class="section-title playfair">Frequently Asked Questions</h2>
+    <p class="section-desc">Everything you need to know before booking</p>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the cancellation policy? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Free cancellation up to 7 days before travel. 50% refund for cancellations 3–7 days prior. No refund within 72 hours. We recommend travel insurance for full protection.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I customise the package? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Absolutely! All packages are fully customisable. Tell us your interests and we'll build a bespoke itinerary — whether you want more trekking, culture, food, or wildlife time.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I pay? Is it safe? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>We accept bank transfers, UPI, and major credit/debit cards. A 30% advance confirms your booking; the balance is paid on arrival. All transactions are fully secure.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are children's rates available? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Yes! Children under 5 travel free. Children aged 5–12 are charged at 50% of the adult rate. We can also arrange child-friendly activities and special menu options on request.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">When is the best time to visit Ooty? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>October to June is ideal. The peak flower season (March–May) is spectacular. December–February is cool and misty — perfect for cozy bungalow stays. We advise against visiting July–September due to heavy monsoon rains.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do you provide pickup from Coimbatore/Chennai? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Yes! We offer pickup from Coimbatore Airport, Coimbatore Railway Station, and Chennai Airport (on request). Add-on pickup charges apply. Let us know your arrival details when booking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer-wave">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none">
+    <path fill="#0e2d1c" d="M0,32 C240,64 480,0 720,28 C960,56 1200,8 1440,32 L1440,64 L0,64 Z"/>
+  </svg>
+</div>
+<footer>
+  <!-- Background mountain layers -->
+  <div class="ft-mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:220px">
+      <path fill="#092013" d="M0,180 L120,120 L240,160 L360,90 L480,140 L600,80 L720,130 L840,70 L960,120 L1080,60 L1200,110 L1320,50 L1440,100 L1440,220 L0,220 Z" opacity="0.6"/>
+      <path fill="#071810" d="M0,200 L160,150 L320,180 L480,130 L640,170 L800,120 L960,160 L1120,110 L1280,150 L1440,120 L1440,220 L0,220 Z" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- ── Brand ── -->
+      <div class="ft-brand">
+        <div class="ft-brand-name playfair">OotyNext Travels</div>
+        <div class="ft-gold-bar"></div>
+        <p>Bespoke journeys through the Nilgiris — creating unforgettable memories where mist meets mountain.</p>
+        <span class="ft-badge">Launching Soon Online</span>
+      </div>
+
+      <!-- ── Quick Links ── -->
+      <div class="ft-col ft-links">
+        <h5>Quick Links</h5>
+        <div class="ft-gold-bar"></div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+
+      <!-- ── Contact ── -->
+      <div class="ft-col">
+        <h5>Contact Info</h5>
+        <div class="ft-gold-bar"></div>
+        <ul>
+          <li>
+            <a href="#">
+              <span class="ft-icon loc">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              Charing Cross, Ooty, Tamil Nadu
+            </a>
+          </li>
+          <li>
+            <a href="tel:+919159156030">
+              <span class="ft-icon tel">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              +91 9159156030
+            </a>
+          </li>
+          <li>
+            <a href="/cdn-cgi/l/email-protection#7407011e151d4547464d341319151d185a171b19">
+              <span class="ft-icon eml">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <span class="__cf_email__" data-cfemail="4536302f242c7476777c052228242c296b262a28">sujai1329@gmail.com</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <div class="footer-bottom">
+      <span>© 2026 OotyNext Travels. All rights reserved.</span>
+    </div>
+  </div><!-- /footer-inner -->
+</footer>
+
+
+<script>
+function selectPackage(name) {
+  var map = {'Explorer':'2499','Nilgiri Classic':'7999','Luxury Escape':'18999'};
+  var sel = document.getElementById('packageSelect');
+  if (sel && map[name]) { sel.value = map[name]; updateEstimate(); }
+  var form = document.getElementById('booking-form');
+  if (form) form.scrollIntoView({behavior:'smooth'});
+}
+
+function updateEstimate() {
+  var sel = document.getElementById('packageSelect');
+  var box = document.getElementById('priceEstimate');
+  var amt = document.getElementById('estAmount');
+  if (!sel || !box || !amt) return;
+  var val = sel.value;
+  if (val && val !== '0') {
+    var total = parseInt(val) * 2;
+    amt.textContent = '₹' + total.toLocaleString('en-IN');
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+function toggleFaq(el) {
+  var answer = el.nextElementSibling;
+  var isOpen = el.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-q.open').forEach(function(q) {
+    q.classList.remove('open');
+    var a = q.nextElementSibling;
+    if (a) a.classList.remove('open');
+  });
+  if (!isOpen) {
+    el.classList.add('open');
+    if (answer) answer.classList.add('open');
+  }
+}
+
+(function () {
+  var btn  = document.getElementById('hamburger');
+  var menu = document.getElementById('navMenu');
+
+  /* ── Hamburger toggle ── */
+  if (btn && menu) {
+    btn.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+  }
+
+  /* ── Close mobile menu when a regular nav link is clicked ── */
+  if (menu) {
+    menu.querySelectorAll('a:not(.nav-dropdown-toggle):not(.dropdown-item)').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth <= 768) {
+          menu.classList.remove('open');
+          if (btn) btn.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  }
+
+  /* ── Blog dropdown: click on mobile, hover on desktop ── */
+  var dropdown = document.querySelector('.nav-dropdown');
+  if (dropdown) {
+    var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          dropdown.classList.toggle('open');
+        }
+      });
+    }
+
+    /* Close dropdown when clicking outside */
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
+  }
+
+  /* ── Smooth scroll for blog dropdown anchor links ── */
+  document.querySelectorAll('.dropdown-item[href*="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      var hash = href.split('#')[1];
+      var samePage = !href.includes('.html') || href.startsWith('#');
+
+      if (!samePage) return; /* cross-page link — let browser navigat</script>
+<script>
+function selectPackage(name) {
+  var map = {'Explorer':'2499','Nilgiri Classic':'7999','Luxury Escape':'18999'};
+  var sel = document.getElementById('packageSelect');
+  if (sel && map[name]) { sel.value = map[name]; updateEstimate(); }
+  var form = document.getElementById('booking-form');
+  if (form) form.scrollIntoView({behavior:'smooth'});
+}
+function updateEstimate() {
+  var sel = document.getElementById('packageSelect');
+  var box = document.getElementById('priceEstimate');
+  var amt = document.getElementById('estAmount');
+  if (!sel || !box || !amt) return;
+  var val = sel.value;
+  if (val && val !== '0') {
+    amt.textContent = '₹' + (parseInt(val)*2).toLocaleString('en-IN');
+    box.style.display = 'block';
+  } else { box.style.display = 'none'; }
+}
+function toggleFaq(el) {
+  var answer = el.nextElementSibling;
+  var isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(function(q) {
+    q.classList.remove('open');
+    var a = q.nextElementSibling;
+    if (a) a.classList.remove('open');
+  });
+  if (!isOpen) { el.classList.add('open'); if (answer) answer.classList.add('open'); }
+}
+
+(function () {
+  var btn  = document.getElementById('hamburger');
+  var menu = document.getElementById('navMenu');
+
+  /* Hamburger toggle */
+  if (btn && menu) {
+    btn.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+      document.body.classList.toggle('nav-open', isOpen);
+    });
+  }
+
+  /* Close mobile menu on regular link click */
+  if (menu) {
+    menu.querySelectorAll('a:not(.nav-dropdown-toggle):not(.dropdown-item)').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.remove('open');
+        if (btn) btn.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      });
+    });
+  }
+
+  /* Blog dropdown — hover on desktop, tap on mobile */
+  var dropdown = document.querySelector('.nav-dropdown');
+  if (dropdown) {
+    var toggle = dropdown.querySelector('.nav-dropdown-toggle');
+    var hoverTimer;
+
+    /* Desktop hover */
+    if (window.matchMedia('(hover: hover)').matches) {
+      dropdown.addEventListener('mouseenter', function () {
+        clearTimeout(hoverTimer);
+        dropdown.classList.add('open');
+      });
+      dropdown.addEventListener('mouseleave', function () {
+        hoverTimer = setTimeout(function () { dropdown.classList.remove('open'); }, 180);
+      });
+    }
+
+    /* Click/tap toggle (works on all devices) */
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+    }
+
+    /* Close on outside click */
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+    });
+  }
+
+  /* Smooth scroll for same-page dropdown anchors */
+  document.querySelectorAll('.dropdown-item[href*="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      if (!href.includes('#')) return;
+      var hash   = href.split('#')[1];
+      var target = hash ? document.getElementById(hash) : null;
+      if (!target) return;
+      e.preventDefault();
+      if (menu) { menu.classList.remove('open'); if (btn) btn.classList.remove('active'); document.body.classList.remove('nav-open'); }
+      if (dropdown) dropdown.classList.remove('open');
+      var headerH = document.querySelector('header') ? document.querySelector('header').offsetHeight : 80;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - headerH, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
